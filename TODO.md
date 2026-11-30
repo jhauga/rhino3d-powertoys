@@ -17,7 +17,7 @@
 
 Next version: minor.
 
-- [ ] PowerRename for Layers: rename many layers at once with search, replace and a preview
+- [x] PowerRename for Layers: rename many layers at once with search, replace and a preview
 - [ ] Rhino Run: a search box that runs commands and finds layers, views, blocks and display modes
 - [ ] Advanced Paste: clipboard text pasted as points, curves, text, a layer color or layers
 
@@ -29,3 +29,4 @@ Next version: patch.
 - [ ] Manual check: the PowerToys page in Rhino Options wraps its text with no horizontal scroll bar
 - [ ] Manual check: a sublayer made with the New Sublayer button of the Layers panel gets its parent's color (or keeps Rhino's random color with Override random colors off)
 - [ ] Manual check: a sublayer made with right-click New Sublayer in the Layers panel behaves the same way
+- [ ] Manual check: in the PowerRenameLayers window, typing in Search for and Replace with updates the preview, the lists offer recent texts, Enter applies, and the window reads well in dark mode

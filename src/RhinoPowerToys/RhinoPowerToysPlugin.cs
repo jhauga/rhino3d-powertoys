@@ -65,6 +65,7 @@ namespace RhinoPowerToys
         Host = new ModuleHost(new RhinoSettingsStore(Settings), RhinoLog.Instance, RhinoApp.Version.ToString());
 
         Host.Register(new ParentLayerColorModule());
+        Host.Register(new PowerRenameLayersModule());
 
         if (TestModulesEnabled)
         {

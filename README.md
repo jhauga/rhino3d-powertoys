@@ -84,6 +84,7 @@ kept, so it tries again the next time Rhino starts, or at once with
 | Module | Tier | What it does |
 | --- | --- | --- |
 | Preserve Parent Layer Color | Supported | A new sublayer takes its parent's color, as it did before Rhino 8, in an undo step of its own. Layers that come from a file (Open, Import, Insert, Paste, a worksession) keep their colors, and so does a sublayer that came with a color of its own unless **Override random colors** is on. **Also copy the print color** copies the parent's print color too. |
+| PowerRename for Layers | Supported | `PowerRenameLayers` renames many layers at once, with a preview of every new name: search and replace with plain text or regular expressions (`$1` groups), numbering (`${start=1;padding=2}`), random text (`${rstringalnum=4}`), the date (`$YYYY $MM $DD`), the layer's parent, depth, object count, color and linetype (`$PARENT $DEPTH $OBJECTS $COLOR $LINETYPE`), and lowercase, UPPERCASE, Title Case or Capitalize Every Word. A name that is empty, not valid, or already used at the same level is flagged and Apply stays off until it is fixed or left out. Every Apply is one undo step. For macros: `_-PowerRenameLayers _Search "Wall" _Replace "Fence" _Scope=_All _Enter` renames what it can and lists what it skipped. |
 
 ## Scripting
 

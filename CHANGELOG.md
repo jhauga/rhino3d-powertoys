@@ -25,3 +25,9 @@ versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   worksessions, layers brought back by Undo or Redo, and sublayers with a
   color of their own keep their colors. Settings: also copy the print color,
   and override random colors.
+- PowerRename for Layers: `PowerRenameLayers` renames many layers at once
+  with a live preview, PowerRename's search, replace, options, placeholders
+  and text formatting, and flags for empty, invalid and duplicate names.
+  Apply is one undo step, Apply without closing one step per click.
+  `-PowerRenameLayers` takes the same options for macros and lists the rows
+  it skipped.

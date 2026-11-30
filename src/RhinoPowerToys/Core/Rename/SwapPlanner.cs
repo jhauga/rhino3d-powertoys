@@ -22,6 +22,26 @@ namespace RhinoPowerToys.Core.Rename
     public bool Temporary { get; }
   }
 
+  /// <summary>A layer's current name and the name it should have, with its parent.</summary>
+  public readonly struct NameChange
+  {
+    public NameChange(Guid id, Guid parent, string current, string target)
+    {
+      Id = id;
+      Parent = parent;
+      Current = current ?? string.Empty;
+      Target = target ?? string.Empty;
+    }
+
+    public Guid Id { get; }
+
+    public Guid Parent { get; }
+
+    public string Current { get; }
+
+    public string Target { get; }
+  }
+
   /// <summary>
   /// Orders the renames so no sibling clash happens partway through. Rhino refuses, without
   /// saying so, to give a layer a name a sibling still has, so A to B and B to A cannot run
@@ -35,29 +55,43 @@ namespace RhinoPowerToys.Core.Rename
 
     public static IReadOnlyList<RenameStep> Plan(RenamePlan plan, StringComparer comparer)
     {
+      var renames = plan.Items
+        .Where(i => i.Changed && i.Flag == RenameFlag.None)
+        .Select(i => new NameChange(i.Id, i.Row.ParentId, i.OriginalName, i.NewName));
+      var siblings = plan.Items.Select(i => new NameChange(i.Id, i.Row.ParentId, i.OriginalName, i.OriginalName));
+      return Plan(renames, siblings, comparer);
+    }
+
+    /// <summary>
+    /// The general form: renames from current to target names, among siblings with their
+    /// current names (the renamed layers included or not). Used again by undo and redo,
+    /// which rename from whatever the document holds then.
+    /// </summary>
+    public static IReadOnlyList<RenameStep> Plan(IEnumerable<NameChange> renames, IEnumerable<NameChange> siblings, StringComparer comparer)
+    {
       comparer = comparer ?? StringComparer.OrdinalIgnoreCase;
+      var wanted = renames.Where(r => !string.Equals(r.Current, r.Target, StringComparison.Ordinal)).ToList();
+      var everyone = siblings.Concat(wanted).GroupBy(s => s.Id).Select(g => g.First()).ToList();
       var steps = new List<RenameStep>();
       var direct = new List<RenameStep>();
       var finals = new List<RenameStep>();
 
-      foreach (var group in plan.Items.GroupBy(i => i.Row.ParentId))
+      foreach (var group in wanted.GroupBy(r => r.Parent))
       {
-        var renames = group.Where(i => i.Changed && i.Flag == RenameFlag.None).ToList();
-        if (renames.Count == 0)
-          continue;
-        var current = new HashSet<string>(group.Select(i => i.OriginalName), comparer);
-        bool clash = renames.Any(r => group.Any(other => other.Id != r.Id && comparer.Equals(other.OriginalName, r.NewName)));
+        var groupRenames = group.ToList();
+        var others = everyone.Where(s => s.Parent == group.Key).ToList();
+        bool clash = groupRenames.Any(r => others.Any(o => o.Id != r.Id && comparer.Equals(o.Current, r.Target)));
         if (!clash)
         {
-          direct.AddRange(renames.Select(r => new RenameStep(r.Id, r.NewName, false)));
+          direct.AddRange(groupRenames.Select(r => new RenameStep(r.Id, r.Target, false)));
           continue;
         }
 
-        var taken = new HashSet<string>(current, comparer);
-        foreach (var r in renames)
-          taken.Add(r.NewName);
+        var taken = new HashSet<string>(others.Select(o => o.Current), comparer);
+        foreach (var r in groupRenames)
+          taken.Add(r.Target);
         int n = 1;
-        foreach (var r in renames)
+        foreach (var r in groupRenames)
         {
           string temp;
           do
@@ -67,7 +101,7 @@ namespace RhinoPowerToys.Core.Rename
           while (taken.Contains(temp));
           taken.Add(temp);
           steps.Add(new RenameStep(r.Id, temp, true));
-          finals.Add(new RenameStep(r.Id, r.NewName, false));
+          finals.Add(new RenameStep(r.Id, r.Target, false));
         }
       }
 
