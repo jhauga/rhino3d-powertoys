@@ -2,7 +2,7 @@
 
 ## Current
 
-- [ ] Preserve Parent Layer Color: a new sublayer takes its parent's color
+- [x] Preserve Parent Layer Color: a new sublayer takes its parent's color
   - From: Modules
 - [ ] Layer Color Double-Click: a double-click on a layer's color swatch opens the color picker
   - From: Modules
@@ -27,3 +27,5 @@ Next version: patch.
 
 - [ ] Manual check: the dashboard window and the PowerToys page in Rhino Options read well in Rhino's dark mode
 - [ ] Manual check: the PowerToys page in Rhino Options wraps its text with no horizontal scroll bar
+- [ ] Manual check: a sublayer made with the New Sublayer button of the Layers panel gets its parent's color (or keeps Rhino's random color with Override random colors off)
+- [ ] Manual check: a sublayer made with right-click New Sublayer in the Layers panel behaves the same way

@@ -16,6 +16,7 @@
          this test assembly and run without Rhino installed. Core/Runtime, Modules, Views
          and Commands need Rhino and are covered by the in-Rhino suites instead. -->
     <Compile Include="../../src/RhinoPowerToys/Core/Framework/**/*.cs" />
+    <Compile Include="../../src/RhinoPowerToys/Core/Layers/**/*.cs" />
     <Compile Include="../../src/RhinoPowerToys/Core/Rename/**/*.cs" />
     <Compile Include="../../src/RhinoPowerToys/Core/Run/**/*.cs" />
     <Compile Include="../../src/RhinoPowerToys/Core/Paste/**/*.cs" />

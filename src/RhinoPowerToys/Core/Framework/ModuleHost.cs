@@ -83,6 +83,14 @@ namespace RhinoPowerToys.Core.Framework
       entry.Toggle = section.GetBool(EnabledKey, module.DefaultEnabled);
       entry.Context = new ModuleContext(this, entry, section, new PrefixedModuleLog(log));
       entries.Add(entry);
+      try
+      {
+        module.OnRegistered(entry.Context);
+      }
+      catch (Exception ex)
+      {
+        Fail(entry, ex);
+      }
 
       if (started)
         StartOne(entry, deferredDone: true);

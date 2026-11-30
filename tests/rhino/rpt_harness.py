@@ -39,6 +39,7 @@ except Exception:
 PLUGIN_ID = "8c34a4b4-9264-4637-9e3a-0a29aa8c2970"
 CASE_TIMEOUT_SECONDS = 90
 TICK_SECONDS = 0.05
+COMMAND_WATCHDOG_SECONDS = 15
 
 
 # ---- Assertions -------------------------------------------------------------
@@ -119,6 +120,8 @@ class Runner(object):
         self.busy = False
         self.timer = None
         self.finished = False
+        self.command_since = None
+        self.watchdog = None
 
     def add(self, suite):
         self.queue.append(("suite", suite.name, None))
@@ -127,10 +130,33 @@ class Runner(object):
 
     def start(self):
         import Eto.Forms
+        clr.AddReference("System.Windows.Forms")
+        import System.Windows.Forms as WF
         self.timer = Eto.Forms.UITimer()
         self.timer.Interval = TICK_SECONDS
         self.timer.Elapsed += self._tick
         self.timer.Start()
+        # The step timer cannot fire while a step is still inside RunScript, so a macro
+        # that leaves a command waiting at a prompt is watched by a second timer, which
+        # Rhino's command loop keeps running.
+        self.watchdog = WF.Timer()
+        self.watchdog.Interval = 1000
+        self.watchdog.Tick += self._watch
+        self.watchdog.Start()
+
+    def _watch(self, sender, args):
+        if self.finished:
+            self.watchdog.Stop()
+            return
+        if not Rhino.Commands.Command.InCommand():
+            self.command_since = None
+            return
+        if self.command_since is None:
+            self.command_since = time.time()
+        elif time.time() - self.command_since > COMMAND_WATCHDOG_SECONDS:
+            self.context.log("        a command waited for input for %d s; cancelled it" % COMMAND_WATCHDOG_SECONDS)
+            Rhino.RhinoApp.PostCancelEvent(self.context.doc.RuntimeSerialNumber)
+            self.command_since = None
 
     def _tick(self, sender, args):
         if self.busy or self.finished:
@@ -474,6 +500,45 @@ class WindowGuard(object):
             self.window.WindowState = self.previous
         finally:
             self.window = None
+
+
+# ---- Clipboard --------------------------------------------------------------
+
+
+def save_clipboard():
+    """
+    A copy of everything on the Windows clipboard, so a case that copies and
+    pastes can put the person's clipboard back afterwards. Best effort: formats
+    that cannot be read are left out.
+    """
+    clr.AddReference("System.Windows.Forms")
+    import System.Windows.Forms as WF
+    saved = WF.DataObject()
+    try:
+        data = WF.Clipboard.GetDataObject()
+        if data is not None:
+            for fmt in data.GetFormats(False):
+                try:
+                    value = data.GetData(fmt, False)
+                    if value is not None:
+                        saved.SetData(fmt, value)
+                except Exception:
+                    pass
+    except Exception:
+        pass
+    return saved
+
+
+def restore_clipboard(saved):
+    clr.AddReference("System.Windows.Forms")
+    import System.Windows.Forms as WF
+    try:
+        if saved is not None and len(list(saved.GetFormats(False))) > 0:
+            WF.Clipboard.SetDataObject(saved, True)
+        else:
+            WF.Clipboard.Clear()
+    except Exception:
+        pass
 
 
 # ---- Captures ---------------------------------------------------------------

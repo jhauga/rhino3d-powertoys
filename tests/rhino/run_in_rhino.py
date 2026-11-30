@@ -87,10 +87,21 @@ def selected_suites():
 
 
 def close_rhino():
+    """
+    Closes Rhino without a save prompt. A worksession attached and detached during
+    the run still asks to be saved at exit, so a new empty document replaces the
+    test model first.
+    """
     try:
         scriptcontext.doc.Modified = False
     except Exception:
         pass
+    try:
+        if not Rhino.Commands.Command.InCommand():
+            Rhino.RhinoApp.RunScript("_-New _None", True)
+            Rhino.RhinoDoc.ActiveDoc.Modified = False
+    except Exception:
+        append_log("could not start a new document before closing:\n" + traceback.format_exc())
     Rhino.RhinoApp.Exit(False)
 
 
@@ -153,12 +164,16 @@ def main():
         runner = h.Runner(context, done)
         import rpt_smoke
         import rpt_regression
-        suites = {"smoke": rpt_smoke.SUITE, "regression": rpt_regression.SUITE}
+        import rpt_parent_color
+        # Each module adds its own regression file; they run as one suite, in this order.
+        suites = {"smoke": [rpt_smoke.SUITE],
+                  "regression": [rpt_regression.SUITE, rpt_parent_color.SUITE]}
         for name in selected_suites():
             if name not in suites:
                 context.log("unknown suite %r, skipping" % name)
                 continue
-            runner.add(suites[name])
+            for suite in suites[name]:
+                runner.add(suite)
         runner.start()
 
     except Exception:

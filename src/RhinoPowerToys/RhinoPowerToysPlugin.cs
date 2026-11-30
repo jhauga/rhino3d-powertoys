@@ -64,6 +64,8 @@ namespace RhinoPowerToys
         Idle = new IdleQueue(RhinoLog.Instance);
         Host = new ModuleHost(new RhinoSettingsStore(Settings), RhinoLog.Instance, RhinoApp.Version.ToString());
 
+        Host.Register(new ParentLayerColorModule());
+
         if (TestModulesEnabled)
         {
           Host.ShowHiddenModules = true;

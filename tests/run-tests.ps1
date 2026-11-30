@@ -153,7 +153,17 @@ if ($rhinoSuites.Count -gt 0) {
         $process = Start-Process -FilePath $RhinoExe -ArgumentList $rhinoArgs -PassThru
         Write-Host ("Rhino started (pid " + $process.Id + "); waiting up to $TimeoutSeconds s")
 
-        if (-not $process.WaitForExit($TimeoutSeconds * 1000)) {
+        # Wait for Rhino to close. Once the report is written the suites are over, so a
+        # Rhino still open a minute later is stuck at exit and is stopped.
+        $deadline = (Get-Date).AddSeconds($TimeoutSeconds)
+        $reportSeen = $null
+        while (-not $process.HasExited) {
+            if ((Get-Date) -gt $deadline) { break }
+            if ($null -eq $reportSeen -and (Test-Path $report)) { $reportSeen = Get-Date }
+            if ($null -ne $reportSeen -and ((Get-Date) - $reportSeen).TotalSeconds -gt 60) { break }
+            Start-Sleep -Milliseconds 500
+        }
+        if (-not $process.HasExited) {
             Write-Host "Rhino did not close on its own; stopping it." -ForegroundColor Yellow
             Stop-Process -Id $process.Id -Force -Confirm:$false
         }

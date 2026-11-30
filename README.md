@@ -79,6 +79,12 @@ on the dashboard, while Rhino and the other modules carry on. Its switch is
 kept, so it tries again the next time Rhino starts, or at once with
 **Turn on again**.
 
+## Modules
+
+| Module | Tier | What it does |
+| --- | --- | --- |
+| Preserve Parent Layer Color | Supported | A new sublayer takes its parent's color, as it did before Rhino 8, in an undo step of its own. Layers that come from a file (Open, Import, Insert, Paste, a worksession) keep their colors, and so does a sublayer that came with a color of its own unless **Override random colors** is on. **Also copy the print color** copies the parent's print color too. |
+
 ## Scripting
 
 ```python

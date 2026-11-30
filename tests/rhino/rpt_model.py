@@ -65,6 +65,66 @@ def remove_test_layers(doc):
         doc.Layers.Delete(index, True)
 
 
+def write_fixture(path, parents, children_per_parent, parent_color=None, child_color=None, prefix="RptSrc"):
+    """
+    Writes a .3dm with parent layers and sublayers and one point on each sublayer,
+    for Import, Insert and worksession cases. Children get child_color, or Rhino's
+    default new-layer color when it is None, so a case can tell whether anything
+    recolored them. Returns the full paths of the children.
+    """
+    f = Rhino.FileIO.File3dm()
+    defaults = Rhino.DocObjects.Layer.GetDefaultLayerProperties()
+    parent_color = parent_color if parent_color is not None else System.Drawing.Color.Red
+    child_color = child_color if child_color is not None else defaults.Color
+    paths = []
+    for p in range(parents):
+        parent_name = prefix if parents == 1 else "%s%02d" % (prefix, p)
+        parent_index = f.AllLayers.AddLayer(parent_name, parent_color)
+        parent_id = f.AllLayers.FindIndex(parent_index).Id
+        for c in range(children_per_parent):
+            child_name = "%sChild" % prefix if children_per_parent == 1 else "%sChild%02d" % (prefix, c)
+            child_index = f.AllLayers.AddLayer(child_name, child_color, parent_id)
+            attributes = Rhino.DocObjects.ObjectAttributes()
+            attributes.LayerIndex = child_index
+            f.Objects.AddPoint(Rhino.Geometry.Point3d(p, c, 0), attributes)
+            paths.append(parent_name + "::" + child_name)
+    if not f.Write(path, 8):
+        raise RuntimeError("could not write " + path)
+    return paths
+
+
+def color_of(doc, path):
+    """The layer's color as #RRGGBB, or None when there is no such layer."""
+    index = doc.Layers.FindByFullPath(path, -1)
+    if index < 0:
+        return None
+    c = doc.Layers[index].Color
+    return "#%02X%02X%02X" % (c.R, c.G, c.B)
+
+
+def print_color_of(doc, path):
+    index = doc.Layers.FindByFullPath(path, -1)
+    if index < 0:
+        return None
+    c = doc.Layers[index].PlotColor
+    return "#%02X%02X%02X" % (c.R, c.G, c.B)
+
+
+def remove_layers_starting(doc, text):
+    """Deletes every layer whose full path starts with text, deepest first, and its objects."""
+    victims = []
+    for layer in doc.Layers:
+        if not layer.IsDeleted and str(layer.FullPath).startswith(text):
+            victims.append((str(layer.FullPath).count("::"), layer.Index))
+    for depth, index in sorted(victims, reverse=True):
+        layer = doc.Layers[index]
+        for obj in doc.Objects.FindByLayer(layer) or []:
+            doc.Objects.Delete(obj, True)
+        if doc.Layers.CurrentLayerIndex == index:
+            doc.Layers.SetCurrentLayerIndex(0, True)
+        doc.Layers.Delete(index, True)
+
+
 def add_points(doc, layer_path, count):
     """Adds count points on a layer; returns their ids."""
     index = doc.Layers.FindByFullPath(layer_path, -1)

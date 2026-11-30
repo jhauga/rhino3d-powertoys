@@ -29,6 +29,15 @@ namespace RhinoPowerToys.Core.Framework
     /// </summary>
     public virtual SelfCheck Check() => SelfCheck.Pass;
 
+    /// <summary>
+    /// Called once when the host registers the module, on or off, with the same context
+    /// Enable gets. A module that shows settings on the dashboard keeps it, so the settings
+    /// can be changed while the module is off.
+    /// </summary>
+    protected internal virtual void OnRegistered(ModuleContext context)
+    {
+    }
+
     /// <summary>Attaches the module's handlers. Called on Rhino's UI thread.</summary>
     protected internal abstract void Enable(ModuleContext context);
 

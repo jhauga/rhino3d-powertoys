@@ -20,3 +20,8 @@ versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The scripting object `rs.GetPlugInObject("RhinoPowerToys")` with
   `Version`, `ListModules` and `IsModuleEnabled`.
 - Unit, smoke and regression test suites, run in Rhino on .NET 8 and .NET 10.
+- Preserve Parent Layer Color: a new sublayer takes its parent's color, in
+  an undo step of its own. Layers from Open, Import, Insert, Paste and
+  worksessions, layers brought back by Undo or Redo, and sublayers with a
+  color of their own keep their colors. Settings: also copy the print color,
+  and override random colors.

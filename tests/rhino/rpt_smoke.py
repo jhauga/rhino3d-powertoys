@@ -44,6 +44,19 @@ def commands_exist(ctx):
         h.ok(bool(Rhino.Commands.Command.IsCommand(name)), "command " + name)
 
 
+BUILT_IN = [("ParentLayerColor", "Supported", True)]
+
+
+@SUITE.case("the built-in modules are registered with their tiers")
+def built_in_modules(ctx):
+    modules = json.loads(str(ctx.api.ListModules()))
+    by_id = dict((item["id"], item) for item in modules)
+    for module_id, tier, default_on in BUILT_IN:
+        h.contains(by_id.keys(), module_id, "ListModules ids")
+        h.equal(by_id[module_id]["tier"], tier, module_id + " tier")
+        h.equal(bool(ctx.module(module_id).DefaultEnabled), default_on, module_id + " default")
+
+
 @SUITE.case("the scripting object answers")
 def script_object(ctx):
     h.equal(str(ctx.api.Version), assembly_version(ctx), "Version")
@@ -90,6 +103,13 @@ def dashboard_window(ctx):
     yield 2
     h.equal(str(window.View.SelectedId), "General", "selected entry")
     h.capture_window(ctx, window, "dashboard-%s.png" % ctx.runtime, "the dashboard window, General selected")
+    for module_id, tier, default_on in BUILT_IN:
+        window.View.Select(module_id)
+        yield 2
+        h.equal(str(window.View.SelectedId), module_id, "selected entry")
+        h.capture_window(ctx, window, "dashboard-%s-%s.png" % (module_id, ctx.runtime), "the dashboard window, %s selected" % module_id)
+    window.View.Select("General")
+    yield 1
 
     ctx.run("_PowerToys")
     yield 2
