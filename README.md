@@ -38,8 +38,8 @@ Current version: `1.0.0-alpha.0.0.0` (see [CHANGELOG.md](CHANGELOG.md)).
    "C:\Program Files\Rhino 8\System\Rhino.exe"
    ```
 
-4. **Check it works.** Type `PowerToys` at Rhino's command line. Rhino
-   prints:
+4. **Check it works.** Type `PowerToys` at Rhino's command line. The
+   PowerToys window opens, and Rhino prints:
 
    ```text
    PowerToys: Rhino PowerToys 1.0.0-alpha.0.0.0
@@ -49,6 +49,55 @@ Rebuilding while Rhino is open works: a running Rhino keeps the loaded `.rhp`
 locked, so the build moves the locked file aside (as
 `RhinoPowerToys.rhp.locked-*`) and writes a fresh one next to it. The new
 build loads on the next Rhino start.
+
+## The Dashboard
+
+Every module turns on or off by itself, and the change applies at once. The
+same dashboard appears in two places:
+
+- the window the `PowerToys` command opens;
+- the PowerToys page in Rhino Options.
+
+For macros and toolbar buttons, `-PowerToys` has one Off/On option per
+module, and `List` prints every module with its tier and state:
+
+```text
+_-PowerToys _ParentLayerColor=_Off _Enter
+_-PowerToys _List _Enter
+```
+
+Each module carries a tier:
+
+| Tier | Meaning |
+| --- | --- |
+| Supported | Uses only Rhino's public SDK. |
+| Experimental | Reaches into Rhino's own user interface, so a Rhino update may break it. Off until turned on. |
+| External | Another installed plug-in. Turning it off stops Rhino from loading it. |
+
+A module that runs into an error is turned off on its own, with the reason
+on the dashboard, while Rhino and the other modules carry on. Its switch is
+kept, so it tries again the next time Rhino starts, or at once with
+**Turn on again**.
+
+## Scripting
+
+```python
+import json
+import rhinoscriptsyntax as rs
+
+powertoys = rs.GetPlugInObject("RhinoPowerToys")
+print(powertoys.Version)
+for module in json.loads(powertoys.ListModules()):
+    print(module["id"], module["state"])
+print(powertoys.IsModuleEnabled("ParentLayerColor"))
+```
+
+`IsModuleEnabled` takes a module id or a plug-in GUID. It returns false only
+for a module that PowerToys hosts and that is switched off.
+
+## Tests
+
+See [tests/README.md](tests/README.md).
 
 ## Documentation
 

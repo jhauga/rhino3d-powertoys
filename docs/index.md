@@ -27,8 +27,8 @@ Current version: `1.0.0-alpha.0.0.0`.
 3. **Run.** Drag `src/RhinoPowerToys/bin/Release/net8.0/RhinoPowerToys.rhp`
    onto an open Rhino window. Rhino loads it and loads it again every time
    Rhino starts.
-4. **Check it works.** Type `PowerToys` at Rhino's command line. Rhino
-   prints:
+4. **Check it works.** Type `PowerToys` at Rhino's command line. The
+   PowerToys window opens, and Rhino prints:
 
    ```text
    PowerToys: Rhino PowerToys 1.0.0-alpha.0.0.0

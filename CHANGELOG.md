@@ -10,5 +10,13 @@ versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - The repository: README with Getting Started, MIT license, roadmap in
   TODO.md, documentation site and its Pages workflow, logo and icon.
-- The plugin, which loads when Rhino 8 starts, and the `PowerToys` command,
-  which prints the version.
+- The plugin, which loads when Rhino 8 starts and hosts small modules that
+  each turn on or off by themselves, at once.
+- The dashboard: a `PowerToys` window and a PowerToys page in Rhino Options,
+  showing the same state, with each module's tier, status and switch.
+- `-PowerToys` for macros: one Off/On option per module, and `List`.
+- A module that throws is turned off with its reason shown, while Rhino and
+  the other modules carry on.
+- The scripting object `rs.GetPlugInObject("RhinoPowerToys")` with
+  `Version`, `ListModules` and `IsModuleEnabled`.
+- Unit, smoke and regression test suites, run in Rhino on .NET 8 and .NET 10.

@@ -1,0 +1,507 @@
+# -*- coding: utf-8 -*-
+"""
+Test framework for the suites that run inside Rhino.
+
+RhinoCommon only exists inside a running Rhino, so these suites cannot use a
+normal .NET test runner. Rhino PowerToys also does most of its work outside
+commands: on RhinoApp.Idle, and in undo records of its own. A script started
+with -_RunPythonScript is itself a command, Idle does not fire while it runs,
+and an Undo inside it cannot undo anything. So the runner here starts after
+the entry script returns: an Eto UITimer steps through the cases, one step
+per tick, only while no command is running. Between ticks Rhino goes idle and
+the plugin's Idle handlers run, as they do for a person.
+
+A case is a function that takes the shared context. It may be a generator:
+
+    yield           waits one tick (Rhino goes idle in between)
+    yield 5         waits five ticks
+    yield until(lambda: condition, 10)
+                    waits until the condition holds, failing after 10 s
+
+Written for IronPython 2.7 (what -_RunPythonScript hosts), so ASCII only.
+"""
+
+import json
+import os
+import time
+import traceback
+import types
+
+import clr
+import System
+import Rhino
+
+try:
+    clr.AddReference("System.Drawing")
+except Exception:
+    pass
+
+PLUGIN_ID = "8c34a4b4-9264-4637-9e3a-0a29aa8c2970"
+CASE_TIMEOUT_SECONDS = 90
+TICK_SECONDS = 0.05
+
+
+# ---- Assertions -------------------------------------------------------------
+
+
+class Failure(AssertionError):
+    """Raised by the assertions below. Carries the message shown in the report."""
+    pass
+
+
+def ok(condition, message):
+    if not condition:
+        raise Failure(message)
+
+
+def equal(actual, expected, message):
+    if actual != expected:
+        raise Failure("%s: expected %r, got %r" % (message, expected, actual))
+
+
+def contains(container, item, message):
+    if item not in container:
+        raise Failure("%s: %r not found in %r" % (message, item, container))
+
+
+def not_none(value, message):
+    if value is None:
+        raise Failure(message + ": got None")
+    return value
+
+
+# ---- Waiting ----------------------------------------------------------------
+
+
+class until(object):
+    """Yielded by a case: wait until predicate() is true, at most timeout seconds."""
+
+    def __init__(self, predicate, timeout=10.0, message="condition"):
+        self.predicate = predicate
+        self.timeout = timeout
+        self.message = message
+        self.deadline = None
+
+
+# ---- Suites -----------------------------------------------------------------
+
+
+class Suite(object):
+    """A named list of cases that run in order. Each case takes the shared context."""
+
+    def __init__(self, name, description=""):
+        self.name = name
+        self.description = description
+        self.cases = []
+
+    def case(self, title):
+        def register(function):
+            self.cases.append((title, function))
+            return function
+        return register
+
+
+# ---- The runner -------------------------------------------------------------
+
+
+class Runner(object):
+    """
+    Runs cases from an Eto UITimer, outside any command, and calls done(report)
+    after the last one.
+    """
+
+    def __init__(self, context, done):
+        self.context = context
+        self.done = done
+        self.results = []
+        self.queue = []
+        self.current = None
+        self.busy = False
+        self.timer = None
+        self.finished = False
+
+    def add(self, suite):
+        self.queue.append(("suite", suite.name, None))
+        for title, function in suite.cases:
+            self.queue.append(("case", suite.name, (title, function)))
+
+    def start(self):
+        import Eto.Forms
+        self.timer = Eto.Forms.UITimer()
+        self.timer.Interval = TICK_SECONDS
+        self.timer.Elapsed += self._tick
+        self.timer.Start()
+
+    def _tick(self, sender, args):
+        if self.busy or self.finished:
+            return
+        if Rhino.Commands.Command.InCommand():
+            return
+        self.busy = True
+        try:
+            self._step()
+        except Exception:
+            self.context.log("runner error: " + traceback.format_exc())
+        finally:
+            self.busy = False
+
+    def _step(self):
+        if self.current is None:
+            if not self.queue:
+                self._finish()
+                return
+            kind, suite_name, payload = self.queue.pop(0)
+            if kind == "suite":
+                self.context.log("")
+                self.context.log("== suite: %s ==" % suite_name)
+                return
+            title, function = payload
+            self.current = {"suite": suite_name, "case": title, "started": time.time(),
+                            "generator": None, "wait": 0, "until": None}
+            try:
+                result = function(self.context)
+            except Exception:
+                self._record_exception()
+                return
+            if isinstance(result, types.GeneratorType):
+                self.current["generator"] = result
+                self._advance(None)
+            else:
+                self._record("passed", "")
+            return
+
+        if time.time() - self.current["started"] > CASE_TIMEOUT_SECONDS:
+            self._record("error", "the case did not finish within %d s" % CASE_TIMEOUT_SECONDS)
+            return
+        if self.current["wait"] > 0:
+            self.current["wait"] -= 1
+            return
+        waiting = self.current["until"]
+        if waiting is not None:
+            try:
+                satisfied = bool(waiting.predicate())
+            except Exception:
+                self._record_exception()
+                return
+            if not satisfied:
+                if time.time() > waiting.deadline:
+                    self._record("failed", "timed out after %s s waiting for %s" % (waiting.timeout, waiting.message))
+                return
+            self.current["until"] = None
+        self._advance(None)
+
+    def _advance(self, value):
+        generator = self.current["generator"]
+        try:
+            yielded = generator.send(value)
+        except StopIteration:
+            self._record("passed", "")
+            return
+        except Exception:
+            self._record_exception()
+            return
+        if isinstance(yielded, until):
+            yielded.deadline = time.time() + yielded.timeout
+            self.current["until"] = yielded
+        elif isinstance(yielded, int):
+            self.current["wait"] = max(0, yielded - 1)
+        else:
+            self.current["wait"] = 0
+
+    def _record_exception(self):
+        info = _current_exception()
+        if isinstance(info, Failure):
+            self._record("failed", str(info))
+        else:
+            self._record("error", traceback.format_exc())
+
+    def _record(self, status, message):
+        record = {"suite": self.current["suite"], "case": self.current["case"],
+                  "status": status, "message": message,
+                  "seconds": round(time.time() - self.current["started"], 2)}
+        generator = self.current.get("generator")
+        if generator is not None:
+            try:
+                generator.close()
+            except Exception:
+                pass
+        self.results.append(record)
+        self.current = None
+        marker = {"passed": "PASS", "failed": "FAIL", "error": "ERROR"}[status]
+        self.context.log("%-5s %s / %s" % (marker, record["suite"], record["case"]))
+        if message:
+            for line in message.strip().splitlines():
+                self.context.log("        " + line)
+
+    def _finish(self):
+        self.finished = True
+        if self.timer is not None:
+            self.timer.Stop()
+        self.done(self.report())
+
+    def counts(self):
+        summary = {"passed": 0, "failed": 0, "error": 0}
+        for record in self.results:
+            summary[record["status"]] = summary[record["status"]] + 1
+        return summary
+
+    def report(self):
+        counts = self.counts()
+        return {
+            "ok": counts["failed"] == 0 and counts["error"] == 0 and len(self.results) > 0,
+            "counts": counts,
+            "total": len(self.results),
+            "results": self.results,
+            "artifacts": self.context.artifacts,
+        }
+
+
+def _current_exception():
+    import sys
+    return sys.exc_info()[1]
+
+
+# ---- Shared context ---------------------------------------------------------
+
+
+class Context(object):
+    """Everything the cases share: the document, the plugin, paths, logging and state."""
+
+    def __init__(self, doc, plugin, plugin_object, tests_dir, log_path, runtime):
+        self.doc = doc
+        self.plugin = plugin
+        self.api = plugin_object
+        self.host = plugin.Host
+        self.tests_dir = tests_dir
+        self.root = os.path.dirname(tests_dir)
+        self.artifacts_dir = os.path.join(tests_dir, "artifacts")
+        self.log_path = log_path
+        self.runtime = runtime
+        self.artifacts = []
+        self.state = {}
+        if not os.path.isdir(self.artifacts_dir):
+            os.makedirs(self.artifacts_dir)
+
+    def log(self, message):
+        text = "%s" % message
+        handle = open(self.log_path, "a")
+        try:
+            handle.write(text + "\n")
+        finally:
+            handle.close()
+        Rhino.RhinoApp.WriteLine(text)
+
+    def artifact(self, name, description):
+        self.artifacts.append({"path": name, "description": description})
+
+    def artifact_path(self, name):
+        return os.path.join(self.artifacts_dir, name)
+
+    def run(self, macro):
+        """
+        Runs a command macro now, as a toolbar button or a typed macro does; returns
+        whether it ran, the result, and what it printed. Echo stays on: with echo off,
+        Rhino 8.37 drops a plain option that comes first after a plugin command
+        (_-PowerToys _List), which a person's macro never meets.
+        """
+        mark = printed_mark()
+        ran = Rhino.RhinoApp.RunScript(macro, True)
+        Rhino.RhinoApp.Wait()
+        return {"ran": bool(ran),
+                "result": str(Rhino.Commands.Command.LastCommandResult),
+                "printed": printed_since(mark)}
+
+    def entry(self, module_id):
+        return not_none(self.host.Find(module_id), "module " + module_id)
+
+    def module(self, module_id):
+        return self.entry(module_id).Module
+
+    def modules(self):
+        """ListModules as a dictionary of id -> entry."""
+        result = {}
+        for item in json.loads(str(self.api.ListModules())):
+            result[item["id"]] = item
+        return result
+
+    def switch(self, module_id, on):
+        """Turns a module on or off with -PowerToys, as a macro would."""
+        value = "_On" if on else "_Off"
+        return self.run("_-PowerToys _%s=%s _Enter" % (module_id, value))
+
+
+def history():
+    text = Rhino.RhinoApp.CommandHistoryWindowText
+    return str(text) if text is not None else ""
+
+
+def printed_mark():
+    """
+    Starts collecting printed lines. Rhino keeps only so much command history,
+    so a long run cannot slice it by length; the history is cleared instead,
+    and the log file keeps the record of the run.
+    """
+    Rhino.RhinoApp.ClearCommandHistoryWindow()
+    return 0
+
+
+def printed_since(mark):
+    return history()[mark:]
+
+
+def read_text(path):
+    handle = open(path, "r")
+    try:
+        return handle.read()
+    finally:
+        handle.close()
+
+
+def plugin_type(context, full_name):
+    """A type from the plugin's own assembly, such as RhinoPowerToys.Views.DashboardWindow."""
+    return context.plugin.GetType().Assembly.GetType(full_name)
+
+
+def static_property(context, full_name, name):
+    cls = not_none(plugin_type(context, full_name), full_name)
+    return cls.GetProperty(name).GetValue(None, None)
+
+
+# ---- Saved settings ---------------------------------------------------------
+
+
+def _try_get(method, key, placeholder):
+    try:
+        result = method(key)
+    except TypeError:
+        result = method(key, placeholder)
+    return result[1] if result[0] else None
+
+
+def _snapshot(settings):
+    values = {}
+    for key in list(settings.Keys):
+        key = str(key)
+        for kind, method, placeholder in (
+                ("bool", settings.TryGetBool, False),
+                ("int", settings.TryGetInteger, 0),
+                ("double", settings.TryGetDouble, 0.0),
+                ("list", settings.TryGetStringList, None),
+                ("string", settings.TryGetString, "")):
+            try:
+                value = _try_get(method, key, placeholder)
+            except Exception:
+                value = None
+            if value is not None:
+                if kind == "list":
+                    value = [str(v) for v in value]
+                values[key] = (kind, value)
+                break
+    children = {}
+    for name in list(settings.ChildKeys):
+        name = str(name)
+        children[name] = _snapshot(settings.GetChild(name))
+    return {"values": values, "children": children}
+
+
+def _clear(settings):
+    for key in list(settings.Keys):
+        settings.DeleteItem(key)
+    for name in list(settings.ChildKeys):
+        settings.DeleteChild(name)
+
+
+def _restore(settings, snapshot):
+    for key, pair in snapshot["values"].items():
+        kind, value = pair
+        if kind == "bool":
+            settings.SetBool(key, value)
+        elif kind == "int":
+            settings.SetInteger(key, value)
+        elif kind == "double":
+            settings.SetDouble(key, value)
+        elif kind == "list":
+            settings.SetStringList(key, System.Array[System.String](value))
+        else:
+            settings.SetString(key, value)
+    for name, child in snapshot["children"].items():
+        _restore(settings.AddChild(name), child)
+
+
+class SettingsGuard(object):
+    """
+    Keeps the plugin's saved settings as they were before the run: a snapshot at
+    the start, everything put back at the end. Reads only through Keys,
+    ChildKeys and the TryGet methods, because a Get call with a default stores
+    that default.
+    """
+
+    def __init__(self, settings):
+        self.settings = settings
+        self.saved = _snapshot(settings)
+
+    def restore(self):
+        _clear(self.settings)
+        _restore(self.settings, self.saved)
+
+
+# ---- Main window ------------------------------------------------------------
+
+
+class WindowGuard(object):
+    """Maximizes Rhino's main window for the run and puts it back afterwards."""
+
+    def __init__(self, context):
+        self.context = context
+        self.window = None
+        self.previous = None
+
+    def maximize(self):
+        try:
+            import Rhino.UI
+            import Eto.Forms
+            window = Rhino.UI.RhinoEtoApp.MainWindow
+            self.previous = window.WindowState
+            window.WindowState = Eto.Forms.WindowState.Maximized
+            self.window = window
+        except Exception:
+            self.context.log("window not maximized: " + traceback.format_exc().strip().splitlines()[-1])
+
+    def restore(self):
+        if self.window is None:
+            return
+        try:
+            self.window.WindowState = self.previous
+        finally:
+            self.window = None
+
+
+# ---- Captures ---------------------------------------------------------------
+
+
+def capture_window(context, window, file_name, description):
+    """Copies an Eto window from the screen to a PNG in tests/artifacts. Best effort."""
+    try:
+        import System.Drawing
+        import System.Drawing.Imaging
+        bounds = window.Bounds
+        scale = 1.0
+        try:
+            scale = float(window.Screen.LogicalPixelSize)
+        except Exception:
+            pass
+        left = int(bounds.X * scale)
+        top = int(bounds.Y * scale)
+        width = int(bounds.Width * scale)
+        height = int(bounds.Height * scale)
+        bitmap = System.Drawing.Bitmap(width, height)
+        graphics = System.Drawing.Graphics.FromImage(bitmap)
+        graphics.CopyFromScreen(left, top, 0, 0, System.Drawing.Size(width, height))
+        graphics.Dispose()
+        bitmap.Save(context.artifact_path(file_name), System.Drawing.Imaging.ImageFormat.Png)
+        bitmap.Dispose()
+        context.artifact(file_name, description)
+        return file_name
+    except Exception:
+        context.log("        capture skipped: " + traceback.format_exc().strip().splitlines()[-1])
+        return None

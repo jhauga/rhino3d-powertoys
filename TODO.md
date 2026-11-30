@@ -20,3 +20,9 @@ Next version: minor.
 - [ ] PowerRename for Layers: rename many layers at once with search, replace and a preview
 - [ ] Rhino Run: a search box that runs commands and finds layers, views, blocks and display modes
 - [ ] Advanced Paste: clipboard text pasted as points, curves, text, a layer color or layers
+
+## Testing
+
+Next version: patch.
+
+- [ ] Manual check: the dashboard window and the Options page read well in Rhino's dark mode

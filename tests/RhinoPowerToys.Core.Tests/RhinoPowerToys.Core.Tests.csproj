@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Matches the plugin's target so the plain sources compile identically here. -->
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>RhinoPowerToys.Core.Tests</RootNamespace>
+    <AssemblyName>RhinoPowerToys.Core.Tests</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- These folders never reference RhinoCommon or Eto, so they compile straight into
+         this test assembly and run without Rhino installed. Core/Runtime, Modules, Views
+         and Commands need Rhino and are covered by the in-Rhino suites instead. -->
+    <Compile Include="../../src/RhinoPowerToys/Core/Framework/**/*.cs" />
+    <Compile Include="../../src/RhinoPowerToys/Core/Rename/**/*.cs" />
+    <Compile Include="../../src/RhinoPowerToys/Core/Run/**/*.cs" />
+    <Compile Include="../../src/RhinoPowerToys/Core/Paste/**/*.cs" />
+    <Compile Include="../../src/RhinoPowerToys/Core/Plugins/**/*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+</Project>
