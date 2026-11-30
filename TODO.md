@@ -25,4 +25,5 @@ Next version: minor.
 
 Next version: patch.
 
-- [ ] Manual check: the dashboard window and the Options page read well in Rhino's dark mode
+- [ ] Manual check: the dashboard window and the PowerToys page in Rhino Options read well in Rhino's dark mode
+- [ ] Manual check: the PowerToys page in Rhino Options wraps its text with no horizontal scroll bar

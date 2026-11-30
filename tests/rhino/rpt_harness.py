@@ -480,26 +480,34 @@ class WindowGuard(object):
 
 
 def capture_window(context, window, file_name, description):
-    """Copies an Eto window from the screen to a PNG in tests/artifacts. Best effort."""
+    """
+    Renders an Eto window's own content to a PNG in tests/artifacts. The window
+    is drawn offscreen through WPF, not copied from the screen, so nothing that
+    happens to cover it (another application, a dialog) can end up in the
+    picture. Best effort: logs and returns None when the window cannot be drawn.
+    """
     try:
-        import System.Drawing
-        import System.Drawing.Imaging
-        bounds = window.Bounds
-        scale = 1.0
+        clr.AddReference("PresentationCore")
+        clr.AddReference("PresentationFramework")
+        clr.AddReference("WindowsBase")
+        import System.IO
+        from System.Windows.Media import PixelFormats
+        from System.Windows.Media.Imaging import RenderTargetBitmap, PngBitmapEncoder, BitmapFrame
+        native = window.ControlObject
+        element = getattr(native, "Content", None) or native
+        width = int(element.ActualWidth)
+        height = int(element.ActualHeight)
+        if width <= 0 or height <= 0:
+            raise RuntimeError("the window has no size yet")
+        bitmap = RenderTargetBitmap(width, height, 96.0, 96.0, PixelFormats.Pbgra32)
+        bitmap.Render(element)
+        encoder = PngBitmapEncoder()
+        encoder.Frames.Add(BitmapFrame.Create(bitmap))
+        stream = System.IO.File.Create(context.artifact_path(file_name))
         try:
-            scale = float(window.Screen.LogicalPixelSize)
-        except Exception:
-            pass
-        left = int(bounds.X * scale)
-        top = int(bounds.Y * scale)
-        width = int(bounds.Width * scale)
-        height = int(bounds.Height * scale)
-        bitmap = System.Drawing.Bitmap(width, height)
-        graphics = System.Drawing.Graphics.FromImage(bitmap)
-        graphics.CopyFromScreen(left, top, 0, 0, System.Drawing.Size(width, height))
-        graphics.Dispose()
-        bitmap.Save(context.artifact_path(file_name), System.Drawing.Imaging.ImageFormat.Png)
-        bitmap.Dispose()
+            encoder.Save(stream)
+        finally:
+            stream.Close()
         context.artifact(file_name, description)
         return file_name
     except Exception:

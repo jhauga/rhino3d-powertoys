@@ -24,11 +24,15 @@ namespace RhinoPowerToys.Views
     // 8 px grid.
     const int Unit = 8;
     const int NavWidth = 296;
+    const int CompactNavWidth = 216;
+    // Below this width (the Options page is about 540 px wide) the list on the left narrows.
+    const int CompactBelow = 760;
     const int TileSize = 24;
 
     readonly ModuleHost host;
     readonly StackLayout nav;
     readonly Scrollable detailScroll;
+    readonly Scrollable navScroll;
     readonly Dictionary<string, NavRow> rows = new Dictionary<string, NavRow>(StringComparer.OrdinalIgnoreCase);
     string selectedId;
     bool attached;
@@ -50,7 +54,7 @@ namespace RhinoPowerToys.Views
         Spacing = Unit / 4,
         Padding = new Padding(Unit),
       };
-      var navScroll = new Scrollable
+      navScroll = new Scrollable
       {
         Content = nav,
         Border = BorderType.None,
@@ -82,8 +86,31 @@ namespace RhinoPowerToys.Views
 
       Load += (sender, e) => Listen();
       UnLoad += (sender, e) => StopListening();
+      SizeChanged += (sender, e) => FitWidths();
+      detailScroll.SizeChanged += (sender, e) => FitWidths();
       Listen();
     }
+
+    /// <summary>
+    /// A Scrollable measures its content at any width it likes, so wrapped labels would
+    /// run off to the right; pinning the content to the visible width makes them wrap.
+    /// </summary>
+    void FitWidths()
+    {
+      int navWidth = Width > 0 && Width < CompactBelow ? CompactNavWidth : NavWidth;
+      if (navScroll.Width != navWidth)
+        navScroll.Width = navWidth;
+      nav.Width = Math.Max(0, navWidth - SystemScrollbarAllowance);
+      if (detailScroll.Content is Control content)
+      {
+        int width = detailScroll.ClientSize.Width - SystemScrollbarAllowance;
+        if (width > 0 && content.Width != width)
+          content.Width = width;
+      }
+    }
+
+    // Room for a vertical scroll bar, so pinning the width never adds a horizontal one.
+    const int SystemScrollbarAllowance = 20;
 
     /// <summary>The id shown on the right: General or a module id.</summary>
     public string SelectedId => selectedId;
@@ -227,6 +254,7 @@ namespace RhinoPowerToys.Views
       detailStatus = null;
       var entry = selectedId == GeneralId ? null : host.Find(selectedId);
       detailScroll.Content = entry == null ? BuildGeneral() : BuildModule(entry);
+      FitWidths();
     }
 
     Control BuildGeneral()
@@ -257,7 +285,7 @@ namespace RhinoPowerToys.Views
       foreach (ModuleTier tier in Enum.GetValues(typeof(ModuleTier)))
       {
         var line = new TableLayout { Spacing = new Size(Unit, 0) };
-        line.Rows.Add(new TableRow(new TableCell(new TierChip(tier), false),
+        line.Rows.Add(new TableRow(new TableCell(Top(new TierChip(tier)), false),
           new TableCell(new Label { Text = ModuleStatus.TierSentence(tier), Wrap = WrapMode.Word, VerticalAlignment = VerticalAlignment.Center }, true)));
         layout.Items.Add(line);
       }
@@ -271,12 +299,12 @@ namespace RhinoPowerToys.Views
       var header = new TableLayout { Spacing = new Size(Unit + Unit / 2, 0) };
       detailTitle = Title(entry.Name);
       header.Rows.Add(new TableRow(
-        new TableCell(new ModuleTile(entry.Id, entry.Name, entry.Tier, 40), false),
+        new TableCell(Middle(new ModuleTile(entry.Id, entry.Name, entry.Tier, 40)), false),
         new TableCell(detailTitle, true)));
       layout.Items.Add(header);
 
       var tierLine = new TableLayout { Spacing = new Size(Unit, 0) };
-      tierLine.Rows.Add(new TableRow(new TableCell(new TierChip(entry.Tier), false),
+      tierLine.Rows.Add(new TableRow(new TableCell(Top(new TierChip(entry.Tier)), false),
         new TableCell(new Label { Text = ModuleStatus.TierSentence(entry.Tier), Wrap = WrapMode.Word, VerticalAlignment = VerticalAlignment.Center }, true)));
       layout.Items.Add(tierLine);
 
@@ -344,6 +372,20 @@ namespace RhinoPowerToys.Views
 
     static Label Heading(string text) => new Label { Text = text, Font = SystemFonts.Bold(10f) };
 
+    // A table cell stretches its control to the row's height. These keep a chip, a tile
+    // or a check box at its own size when the text beside it wraps onto more lines.
+    static Control Top(Control control) => new StackLayout { Items = { control } };
+
+    static Control Middle(Control control) => new TableLayout
+    {
+      Rows =
+      {
+        new TableRow(new TableCell(null)) { ScaleHeight = true },
+        new TableRow(control),
+        new TableRow(new TableCell(null)) { ScaleHeight = true },
+      },
+    };
+
     static TableRow Fact(string name, string value)
       => new TableRow(new Label { Text = name, Font = SystemFonts.Bold() }, new Label { Text = value });
 
@@ -382,9 +424,9 @@ namespace RhinoPowerToys.Views
         var layout = new TableLayout { Spacing = new Size(Unit, 0) };
         layout.Rows.Add(new TableRow(
           new TableCell(marker, false),
-          new TableCell(tile, false),
+          new TableCell(Middle(tile), false),
           new TableCell(label, true),
-          new TableCell(toggle, false)));
+          new TableCell(toggle == null ? null : Middle(toggle), false)));
         Content = layout;
 
         MouseDown += (sender, e) => Clicked?.Invoke(Id);

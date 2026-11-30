@@ -225,6 +225,40 @@ def views_agree(ctx):
     yield 2
 
 
+@SUITE.case("the dashboard fits a host as narrow as the Options page")
+def narrow_host(ctx):
+    import clr
+    import Eto.Forms
+    import Eto.Drawing
+    clr.AddReference(ctx.plugin.GetType().Assembly)
+    from RhinoPowerToys.Views import DashboardView
+    reset(ctx)
+    view = DashboardView(ctx.host)
+    form = Eto.Forms.Form()
+    form.Title = "PowerToys narrow test"
+    form.ClientSize = Eto.Drawing.Size(540, 620)
+    form.Content = view
+    form.Show()
+    try:
+        yield 3
+        view.Select("General")
+        yield 3
+        h.capture_window(ctx, form, "dashboard-narrow-general-%s.png" % ctx.runtime, "the dashboard at the Options page width, General")
+        view.Select(FAULT)
+        ctx.module(FAULT).ThrowInEnable = True
+        ctx.switch(FAULT, True)
+        yield 3
+        h.capture_window(ctx, form, "dashboard-narrow-failed-%s.png" % ctx.runtime, "the dashboard at the Options page width, a stopped module")
+        state = json.loads(str(view.DescribeState()))
+        h.ok(state["status"].startswith("Status: Stopped after an error"), "status line: %r" % state["status"])
+    finally:
+        ctx.module(FAULT).ThrowInEnable = False
+        view.StopListening()
+        form.Close()
+        reset(ctx)
+    yield 2
+
+
 @SUITE.case("an UndoScope outside a command is one undo step, and redoes")
 def undo_scope_outside_command(ctx):
     import clr

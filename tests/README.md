@@ -73,7 +73,7 @@ reads the report.
 | `run-tests.ps1` | the launcher |
 | `RhinoPowerToys.Core.Tests/` | the unit suite (xUnit); it compiles the plain folders of `Core` directly |
 | `rhino/run_in_rhino.py` | the entry script Rhino runs |
-| `rhino/rpt_harness.py` | the timer-driven runner, assertions, settings guard, captures |
+| `rhino/rpt_harness.py` | the timer-driven runner, assertions, settings guard, and window captures (drawn offscreen, so nothing that covers the window can appear in them) |
 | `rhino/rpt_smoke.py`, `rhino/rpt_regression.py` | the in-Rhino suites |
 | `rhino/rpt_model.py` | builders for a generic layer tree and objects in a fresh document |
 | `artifacts/` | reports, logs and screenshots of the last run (not committed) |
