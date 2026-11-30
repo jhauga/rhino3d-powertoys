@@ -31,3 +31,8 @@ versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   Apply is one undo step, Apply without closing one step per click.
   `-PowerRenameLayers` takes the same options for macros and lists the rows
   it skipped.
+- Rhino Run: `RhinoRun` opens a search box at the cursor for commands,
+  aliases, layers, named views and CPlanes, blocks, display modes and
+  PowerToys modules, with prefixes, a calculator, Shift+Enter and Ctrl+Enter
+  on layers, and ranking by use. `-RhinoRun` acts on the top result for
+  macros. The first run offers a short alias that is not already in use.

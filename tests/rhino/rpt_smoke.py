@@ -17,7 +17,7 @@ import rpt_harness as h
 
 SUITE = h.Suite("smoke", "the plugin loads and registers")
 
-COMMANDS = ["PowerToys", "PowerRenameLayers"]
+COMMANDS = ["PowerToys", "PowerRenameLayers", "RhinoRun"]
 VERSION_RE = re.compile(r'AssemblyInformationalVersion\("([^"]+)"\)')
 
 
@@ -44,7 +44,7 @@ def commands_exist(ctx):
         h.ok(bool(Rhino.Commands.Command.IsCommand(name)), "command " + name)
 
 
-BUILT_IN = [("ParentLayerColor", "Supported", True), ("PowerRenameLayers", "Supported", True)]
+BUILT_IN = [("ParentLayerColor", "Supported", True), ("PowerRenameLayers", "Supported", True), ("RhinoRun", "Supported", True)]
 
 
 @SUITE.case("the built-in modules are registered with their tiers")

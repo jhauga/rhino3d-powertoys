@@ -18,7 +18,7 @@
 Next version: minor.
 
 - [x] PowerRename for Layers: rename many layers at once with search, replace and a preview
-- [ ] Rhino Run: a search box that runs commands and finds layers, views, blocks and display modes
+- [x] Rhino Run: a search box that runs commands and finds layers, views, blocks and display modes
 - [ ] Advanced Paste: clipboard text pasted as points, curves, text, a layer color or layers
 
 ## Testing
@@ -30,3 +30,6 @@ Next version: patch.
 - [ ] Manual check: a sublayer made with the New Sublayer button of the Layers panel gets its parent's color (or keeps Rhino's random color with Override random colors off)
 - [ ] Manual check: a sublayer made with right-click New Sublayer in the Layers panel behaves the same way
 - [ ] Manual check: in the PowerRenameLayers window, typing in Search for and Replace with updates the preview, the lists offer recent texts, Enter applies, and the window reads well in dark mode
+- [ ] Manual check: RhinoRun opens at the cursor on the screen that holds it (two screens too), typing and Up, Down, Enter, Shift+Enter, Ctrl+Enter and Esc work, and it reads well in dark mode
+- [ ] Manual check: after RhinoRun runs a command, pressing Enter at the command line repeats that command, not RhinoRun
+- [ ] Manual check: the first RhinoRun offers the alias in a message box, and Yes adds it

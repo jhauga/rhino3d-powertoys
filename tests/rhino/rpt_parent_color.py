@@ -246,9 +246,13 @@ def skip_paste(ctx):
         ctx.doc.Objects.UnselectAll()
         ctx.doc.Objects.Select(point)
         h.equal(ctx.run("_CopyToClipboard")["result"], "Success", "copy")
+        copied = h.clipboard_formats()
         m.remove_layers_starting(ctx.doc, "RptCopy")
         yield 2
         h.equal(m.color_of(ctx.doc, "RptCopy::RptCopyChild"), None, "the layers are gone before the paste")
+        # Someone working on this machine may copy something in between; then the paste
+        # would bring in their content, so the case stops instead.
+        h.equal(h.clipboard_formats(), copied, "the clipboard still holds what the case copied")
         h.equal(ctx.run("_Paste")["result"], "Success", "paste")
         yield 10
         h.equal(m.color_of(ctx.doc, "RptCopy::RptCopyChild"), default_hex(), "the pasted child keeps the default color")

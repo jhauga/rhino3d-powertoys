@@ -153,10 +153,18 @@ class Runner(object):
             return
         if self.command_since is None:
             self.command_since = time.time()
+            self.cancels = 0
         elif time.time() - self.command_since > COMMAND_WATCHDOG_SECONDS:
-            self.context.log("        a command waited for input for %d s; cancelled it" % COMMAND_WATCHDOG_SECONDS)
-            Rhino.RhinoApp.PostCancelEvent(self.context.doc.RuntimeSerialNumber)
-            self.command_since = None
+            self.cancels = getattr(self, "cancels", 0) + 1
+            if self.cancels <= 2:
+                self.context.log("        a command waited for input for %d s; cancelled it" % COMMAND_WATCHDOG_SECONDS)
+                Rhino.RhinoApp.PostCancelEvent(self.context.doc.RuntimeSerialNumber)
+            else:
+                # A cancel cannot close a dialog. Close Rhino's own dialogs (never another
+                # application's window) and say which ones they were.
+                titles = close_own_dialogs()
+                self.context.log("        a command still waited; closed Rhino's own dialogs: %r" % titles)
+            self.command_since = time.time()
 
     def _tick(self, sender, args):
         if self.busy or self.finished:
@@ -502,7 +510,52 @@ class WindowGuard(object):
             self.window = None
 
 
+# ---- Rhino's own windows ----------------------------------------------------
+
+
+def close_own_dialogs():
+    """
+    Posts WM_CLOSE to every visible top-level window of this Rhino process except
+    the main window, and returns their titles. Only Rhino's own windows are ever
+    touched; nothing is sent to another application, and no keys or clicks are sent.
+    """
+    import ctypes
+    pid = System.Diagnostics.Process.GetCurrentProcess().Id
+    main = System.Diagnostics.Process.GetCurrentProcess().MainWindowHandle.ToInt64()
+    user32 = ctypes.windll.user32
+    found = []
+    WNDENUMPROC = ctypes.WINFUNCTYPE(ctypes.c_bool, ctypes.c_void_p, ctypes.c_void_p)
+
+    def callback(hwnd, lparam):
+        owner = ctypes.c_ulong()
+        user32.GetWindowThreadProcessId(hwnd, ctypes.byref(owner))
+        if owner.value == pid and user32.IsWindowVisible(hwnd) and (hwnd or 0) != main:
+            buffer = ctypes.create_unicode_buffer(256)
+            user32.GetWindowTextW(hwnd, buffer, 256)
+            found.append((hwnd, buffer.value))
+        return True
+
+    user32.EnumWindows(WNDENUMPROC(callback), 0)
+    for hwnd, title in found:
+        user32.PostMessageW(hwnd, 0x0010, 0, 0)
+    return [title for hwnd, title in found]
+
+
 # ---- Clipboard --------------------------------------------------------------
+
+
+def clipboard_formats():
+    """The formats on the Windows clipboard now, to tell whether something else copied."""
+    clr.AddReference("System.Windows.Forms")
+    import System.Windows.Forms as WF
+    try:
+        data = WF.Clipboard.GetDataObject()
+        return sorted(str(f) for f in data.GetFormats(False)) if data is not None else []
+    except Exception:
+        return []
+
+
+# ---- Clipboard save and restore ---------------------------------------------
 
 
 def save_clipboard():

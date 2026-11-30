@@ -166,9 +166,10 @@ def main():
         import rpt_regression
         import rpt_parent_color
         import rpt_powerrename
+        import rpt_rhinorun
         # Each module adds its own regression file; they run as one suite, in this order.
         suites = {"smoke": [rpt_smoke.SUITE],
-                  "regression": [rpt_regression.SUITE, rpt_parent_color.SUITE, rpt_powerrename.SUITE]}
+                  "regression": [rpt_regression.SUITE, rpt_parent_color.SUITE, rpt_powerrename.SUITE, rpt_rhinorun.SUITE]}
         for name in selected_suites():
             if name not in suites:
                 context.log("unknown suite %r, skipping" % name)
