@@ -7,6 +7,7 @@ namespace RhinoPowerToys.Core.Framework
   {
     public const string WaitingForLayersPanel = "Waiting for the Layers panel to open";
     public const string RestartRequiredLine = "Turns off after Rhino restarts";
+    public const string TurnsOnAfterRestartLine = "Turns on after Rhino restarts";
 
     /// <summary>The one-line status of a module.</summary>
     public static string Line(ModuleEntry entry, string rhinoBuild)
@@ -26,7 +27,7 @@ namespace RhinoPowerToys.Core.Framework
         case ModuleState.Waiting:
           return string.IsNullOrEmpty(entry.Reason) ? "Waiting" : entry.Reason;
         case ModuleState.RestartRequired:
-          return RestartRequiredLine;
+          return string.IsNullOrEmpty(entry.Reason) ? RestartRequiredLine : entry.Reason;
         case ModuleState.Incompatible:
           return string.IsNullOrEmpty(entry.Reason) ? "Incompatible" : entry.Reason;
         default:

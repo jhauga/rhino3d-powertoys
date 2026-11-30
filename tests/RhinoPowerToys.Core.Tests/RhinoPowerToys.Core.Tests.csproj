@@ -23,6 +23,23 @@
     <Compile Include="../../src/RhinoPowerToys/Core/Plugins/**/*.cs" />
   </ItemGroup>
 
+  <!-- Fixture assemblies for the module marker reader. They are built first but not
+       referenced; their outputs are copied next to the tests under .rhp names. -->
+  <ItemGroup>
+    <ProjectReference Include="../fixtures/MarkerV1/MarkerV1.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../fixtures/MarkerV2/MarkerV2.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../fixtures/NoMarker/NoMarker.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <Target Name="CopyMarkerFixtures" AfterTargets="Build">
+    <ItemGroup>
+      <MarkerFixture Include="../fixtures/MarkerV1/bin/$(Configuration)/net8.0/MarkerV1.dll" Name="MarkerV1.rhp" />
+      <MarkerFixture Include="../fixtures/MarkerV2/bin/$(Configuration)/net8.0/MarkerV2.rhp" Name="MarkerV2.rhp" />
+      <MarkerFixture Include="../fixtures/NoMarker/bin/$(Configuration)/net8.0/NoMarker.dll" Name="NoMarker.rhp" />
+    </ItemGroup>
+    <Copy SourceFiles="@(MarkerFixture)" DestinationFiles="@(MarkerFixture->'$(OutDir)fixtures/%(Name)')" SkipUnchangedFiles="true" />
+  </Target>
+
   <ItemGroup>
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
     <PackageReference Include="xunit" Version="2.9.2" />

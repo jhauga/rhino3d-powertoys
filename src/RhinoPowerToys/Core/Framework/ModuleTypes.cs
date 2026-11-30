@@ -25,6 +25,20 @@ namespace RhinoPowerToys.Core.Framework
     Incompatible,
   }
 
+  /// <summary>The state a module that owns its switch reports.</summary>
+  public sealed class ModuleReport
+  {
+    public ModuleReport(ModuleState state, string reason = null)
+    {
+      State = state;
+      Reason = reason ?? string.Empty;
+    }
+
+    public ModuleState State { get; }
+
+    public string Reason { get; }
+  }
+
   /// <summary>The kind of result an Experimental module's self-check returns.</summary>
   public enum SelfCheckKind
   {

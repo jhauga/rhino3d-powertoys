@@ -38,6 +38,21 @@ namespace RhinoPowerToys.Core.Framework
     {
     }
 
+    /// <summary>
+    /// True for a module whose on and off live somewhere else, such as an external plugin's
+    /// load protection in Rhino. The host then stores no switch for it, never calls
+    /// <see cref="Enable"/> at startup, and never calls <see cref="Disable"/> on a failure or
+    /// at shutdown; it calls them only when the person flips the switch, and reads the
+    /// state back from <see cref="Report"/>.
+    /// </summary>
+    public virtual bool OwnsSwitch => false;
+
+    /// <summary>When <see cref="OwnsSwitch"/>: whether the module is switched on, as read now.</summary>
+    protected internal virtual bool ReadSwitch() => DefaultEnabled;
+
+    /// <summary>When <see cref="OwnsSwitch"/>: the state and reason the module is in now.</summary>
+    protected internal virtual ModuleReport Report() => null;
+
     /// <summary>Attaches the module's handlers. Called on Rhino's UI thread.</summary>
     protected internal abstract void Enable(ModuleContext context);
 

@@ -80,7 +80,7 @@ namespace RhinoPowerToys.Core.Framework
 
       var entry = new ModuleEntry(module);
       var section = new LazyChildSection(root, ModuleSectionPrefix + module.Id);
-      entry.Toggle = section.GetBool(EnabledKey, module.DefaultEnabled);
+      entry.Toggle = module.OwnsSwitch ? module.DefaultEnabled : section.GetBool(EnabledKey, module.DefaultEnabled);
       entry.Context = new ModuleContext(this, entry, section, new PrefixedModuleLog(log));
       entries.Add(entry);
       try
@@ -91,6 +91,8 @@ namespace RhinoPowerToys.Core.Framework
       {
         Fail(entry, ex);
       }
+      if (module.OwnsSwitch)
+        ApplyReport(entry);
 
       if (started)
         StartOne(entry, deferredDone: true);
@@ -120,6 +122,11 @@ namespace RhinoPowerToys.Core.Framework
 
     void StartOne(ModuleEntry entry, bool deferredDone)
     {
+      if (entry.Module.OwnsSwitch)
+      {
+        ApplyReport(entry);
+        return;
+      }
       if (entry.Tier == ModuleTier.Experimental)
       {
         if (deferredDone)
@@ -156,6 +163,8 @@ namespace RhinoPowerToys.Core.Framework
       var entry = Find(id);
       if (entry == null)
         return false;
+      if (entry.Module.OwnsSwitch)
+        return SetOwnedSwitch(entry, on);
 
       bool changed = false;
       if (entry.Toggle != on)
@@ -190,6 +199,56 @@ namespace RhinoPowerToys.Core.Framework
 
       RaiseChanged();
       return changed;
+    }
+
+    /// <summary>
+    /// A module that owns its switch: Enable or Disable does the switching (an external
+    /// plugin's load protection), then the state is read back from the module.
+    /// </summary>
+    bool SetOwnedSwitch(ModuleEntry entry, bool on)
+    {
+      if (entry.State == ModuleState.Incompatible)
+        return false;
+      var before = (entry.Toggle, entry.State, entry.Reason);
+      try
+      {
+        if (on)
+          entry.Module.Enable(entry.Context);
+        else
+          entry.Module.Disable();
+        ApplyReport(entry);
+      }
+      catch (Exception ex)
+      {
+        Fail(entry, ex);
+      }
+      RaiseChanged();
+      return before != (entry.Toggle, entry.State, entry.Reason);
+    }
+
+    /// <summary>Reads every module that owns its switch again, for when something outside changed it.</summary>
+    public void RefreshOwned()
+    {
+      foreach (var entry in entries.Where(e => e.Module.OwnsSwitch).ToList())
+        ApplyReport(entry);
+      RaiseChanged();
+    }
+
+    void ApplyReport(ModuleEntry entry)
+    {
+      try
+      {
+        entry.Toggle = entry.Module.ReadSwitch();
+        var report = entry.Module.Report();
+        if (report != null)
+          SetState(entry, report.State, report.Reason);
+        else
+          SetState(entry, entry.Toggle ? ModuleState.On : ModuleState.Off, string.Empty);
+      }
+      catch (Exception ex)
+      {
+        Fail(entry, ex);
+      }
     }
 
     /// <summary>
@@ -233,7 +292,9 @@ namespace RhinoPowerToys.Core.Framework
     /// <summary>Rhino is closing: turns every running module off.</summary>
     public void Shutdown()
     {
-      foreach (var entry in entries.Where(e => e.State == ModuleState.On).ToList())
+      // A module that owns its switch is left as it is: turning it off here would change
+      // the person's choice outside PowerToys.
+      foreach (var entry in entries.Where(e => e.State == ModuleState.On && !e.Module.OwnsSwitch).ToList())
       {
         DisableQuietly(entry);
         entry.State = ModuleState.Off;
@@ -324,13 +385,18 @@ namespace RhinoPowerToys.Core.Framework
       log.WriteLine(entry.Name + " stopped: " + reason);
       // Failed before Disable, so a handler that fires while detaching is ignored.
       SetState(entry, ModuleState.Failed, reason);
-      try
+      // A module that owns its switch has no handlers to detach, and its Disable would
+      // change the person's choice (load protection), so it is not called.
+      if (!entry.Module.OwnsSwitch)
       {
-        entry.Module.Disable();
-      }
-      catch (Exception disableError)
-      {
-        log.WriteLine(entry.Name + " could not turn off cleanly: " + Describe(disableError));
+        try
+        {
+          entry.Module.Disable();
+        }
+        catch (Exception disableError)
+        {
+          log.WriteLine(entry.Name + " could not turn off cleanly: " + Describe(disableError));
+        }
       }
       RaiseChanged();
     }

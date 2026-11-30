@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- A fixture for the module marker reader and the in-Rhino suite: a minimal Rhino
+       plugin marked as a PowerToys module with contract 2, which this release does not
+       read, so PowerToys lists it as incompatible. It has no commands and does nothing. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <TargetExt>.rhp</TargetExt>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <IsPackable>false</IsPackable>
+    <Nullable>disable</Nullable>
+    <AssemblyTitle>PowerToysContractTwoFixture</AssemblyTitle>
+    <Product>PowerToys Contract Two Fixture</Product>
+    <Company>Test fixture</Company>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="RhinoPowerToys.Module" Value="2" />
+    <!-- The plugin id of this fixture only. -->
+    <AssemblyAttribute Include="System.Runtime.InteropServices.GuidAttribute">
+      <_Parameter1>9f39b06c-166e-4c0b-9af1-30a8e64e78a5</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="RhinoCommon" Version="8.20.25147.11001-rc" ExcludeAssets="runtime" />
+  </ItemGroup>
+
+</Project>

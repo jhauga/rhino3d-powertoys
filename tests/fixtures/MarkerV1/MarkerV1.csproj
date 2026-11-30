@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- A fixture for the module marker reader: a class library marked as a PowerToys
+       module with contract 1. Never loaded; the reader only reads its metadata. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="RhinoPowerToys.Module" Value="1" />
+    <AssemblyMetadata Include="Other.Key" Value="kept apart" />
+  </ItemGroup>
+
+</Project>
