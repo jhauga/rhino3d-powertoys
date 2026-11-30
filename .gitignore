@@ -1,0 +1,47 @@
+# A global excludes file can ignore every dotfile. These rules outrank it, so
+# the files this repository tracks are added by a plain `git add <path>` on
+# any machine.
+!.gitignore
+!.gitattributes
+!.editorconfig
+!.github/
+.github/*
+!.github/workflows/
+!.github/dependabot.yml
+!.github/ISSUE_TEMPLATE/
+!.github/PULL_REQUEST_TEMPLATE.md
+
+# Local working material: AI tooling, notes and scratch files. Never
+# committed.
+.claude/
+CLAUDE.md
+.tmp/
+.dump/
+.support/
+.archive/
+*.code-workspace
+*.lnk
+task.bat
+*.loop.log
+
+# The site's build output
+_site/
+_jekyll/
+
+# Build output
+bin/
+obj/
+dist/
+*.yak
+*.locked-*
+
+# IDE
+.vs/
+*.user
+
+# Rhino working files (backup written on save, lock held while open)
+*.3dmbak
+*.rhl
+
+# Test output (reports, captures, logs)
+tests/artifacts/

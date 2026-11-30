@@ -1,0 +1,22 @@
+# Rhino PowerToys TODO
+
+## Current
+
+- [ ] Preserve Parent Layer Color: a new sublayer takes its parent's color
+  - From: Modules
+- [ ] Layer Color Double-Click: a double-click on a layer's color swatch opens the color picker
+  - From: Modules
+- [ ] Drag and Drop Panel Icons: move, copy and remove sidebar buttons by dragging
+  - From: Modules
+- [ ] Custom Toolbar: a Custom tab for a person's own tools
+  - From: Modules
+- [ ] Plugin Modules: other installed plug-ins hosted as modules with their own switch
+  - From: Modules
+
+## Modules
+
+Next version: minor.
+
+- [ ] PowerRename for Layers: rename many layers at once with search, replace and a preview
+- [ ] Rhino Run: a search box that runs commands and finds layers, views, blocks and display modes
+- [ ] Advanced Paste: clipboard text pasted as points, curves, text, a layer color or layers

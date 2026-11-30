@@ -1,0 +1,74 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Rhino 8 hosts .NET 8 from service release 8.20 on, and a net8.0 plugin
+         also rolls forward onto Rhino's .NET 10 runtime. -->
+    <TargetFramework>net8.0</TargetFramework>
+
+    <!-- Renames the build output RhinoPowerToys.dll to RhinoPowerToys.rhp so Rhino loads it. -->
+    <TargetExt>.rhp</TargetExt>
+
+    <!-- Emits .deps.json and copies non-framework dependencies next to the output so the
+         plugin resolves its own dependency graph inside Rhino's host process. -->
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+
+    <!-- Assembly metadata and the plugin identity GUID live in Properties/AssemblyInfo.cs.
+         Without this switch the SDK generates duplicate attributes (CS0579). -->
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+
+    <RootNamespace>RhinoPowerToys</RootNamespace>
+    <AssemblyName>RhinoPowerToys</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Compiled against the last Rhino 8.20 build on nuget.org, the oldest service
+         release the plugin supports, so no member added later can slip in. No stable
+         8.20 package was published; this is the final 8.20 release candidate.
+         Never copied to output: Rhino already has RhinoCommon loaded, and a stale copy
+         next to the .rhp shadows Rhino's own at load time. -->
+    <PackageReference Include="RhinoCommon" Version="8.20.25147.11001-rc" ExcludeAssets="runtime" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The plugin icon and the module icons ship inside the assembly. Manifest resource
+         names follow <RootNamespace>.<FolderPath>.<file>, so Resources/RhinoPowerToys.ico
+         becomes RhinoPowerToys.Resources.RhinoPowerToys.ico, the name AssemblyInfo.cs
+         gives Rhino. -->
+    <EmbeddedResource Include="Resources/**/*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Rhino opens a toolbar file named after the plugin from beside the .rhp. -->
+    <None Include="RhinoPowerToys.rui" Condition="Exists('RhinoPowerToys.rui')" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- A running Rhino keeps the loaded .rhp locked for the life of its process, which
+       fails the final copy of a rebuild (MSB3021/MSB3027). Windows will not delete or
+       overwrite a locked assembly but does allow renaming it, so the previous output is
+       moved aside before every build. The renamed copies cannot be deleted until their
+       Rhino has exited, which is why cleanup of stale ones runs here too. The fresh
+       binary loads on the next Rhino restart. -->
+  <Target Name="SidestepRhinoFileLock" BeforeTargets="BeforeBuild" Condition="'$(OS)' == 'Windows_NT'">
+    <PropertyGroup>
+      <PluginOutput>$(ProjectDir)$(OutputPath)$(AssemblyName).rhp</PluginOutput>
+    </PropertyGroup>
+    <!-- Stale renamed copies delete once their Rhino has exited; ones still held
+         by a running Rhino are skipped silently and cleaned up on a later build. -->
+    <Exec Command="del /f /q &quot;$(PluginOutput).locked-*&quot; 2&gt;nul"
+          IgnoreExitCode="true" EchoOff="true"
+          StandardOutputImportance="low" StandardErrorImportance="low" />
+    <!-- Deleting a loaded assembly fails; renaming it succeeds, so try delete
+         first and rename only what survives. -->
+    <Exec Command="del /f /q &quot;$(PluginOutput)&quot; 2&gt;nul"
+          Condition="Exists('$(PluginOutput)')"
+          IgnoreExitCode="true" EchoOff="true"
+          StandardOutputImportance="low" StandardErrorImportance="low" />
+    <Move SourceFiles="$(PluginOutput)"
+          DestinationFiles="$(PluginOutput).locked-$([System.DateTime]::Now.Ticks)"
+          Condition="Exists('$(PluginOutput)')"
+          ContinueOnError="true" />
+  </Target>
+
+</Project>
