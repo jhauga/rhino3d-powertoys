@@ -67,6 +67,7 @@ namespace RhinoPowerToys
         Host.Register(new ParentLayerColorModule());
         Host.Register(new PowerRenameLayersModule());
         Host.Register(new RhinoRunModule());
+        Host.Register(new AdvancedPasteModule());
 
         if (TestModulesEnabled)
         {

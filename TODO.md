@@ -19,7 +19,7 @@ Next version: minor.
 
 - [x] PowerRename for Layers: rename many layers at once with search, replace and a preview
 - [x] Rhino Run: a search box that runs commands and finds layers, views, blocks and display modes
-- [ ] Advanced Paste: clipboard text pasted as points, curves, text, a layer color or layers
+- [x] Advanced Paste: clipboard text pasted as points, curves, text, a layer color or layers
 
 ## Testing
 
@@ -33,3 +33,4 @@ Next version: patch.
 - [ ] Manual check: RhinoRun opens at the cursor on the screen that holds it (two screens too), typing and Up, Down, Enter, Shift+Enter, Ctrl+Enter and Esc work, and it reads well in dark mode
 - [ ] Manual check: after RhinoRun runs a command, pressing Enter at the command line repeats that command, not RhinoRun
 - [ ] Manual check: the first RhinoRun offers the alias in a message box, and Yes adds it
+- [ ] Manual check: PasteAs with cells copied from a spreadsheet (tab separated) and from a text editor, and the Paste As dialog in dark mode

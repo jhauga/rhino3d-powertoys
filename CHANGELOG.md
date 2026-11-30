@@ -36,3 +36,8 @@ versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   PowerToys modules, with prefixes, a calculator, Shift+Enter and Ctrl+Enter
   on layers, and ranking by use. `-RhinoRun` acts on the top result for
   macros. The first run offers a short alias that is not already in use.
+- Advanced Paste: `PasteAs` turns clipboard text into points, a polyline, an
+  interpolated curve, a Text object, a layer color or layers, after a
+  preview of the detected format, the count, the first rows and the skipped
+  lines. Each paste undoes in one step. `-PasteAs` takes the format for
+  macros.

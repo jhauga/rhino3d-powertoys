@@ -544,6 +544,26 @@ def close_own_dialogs():
 # ---- Clipboard --------------------------------------------------------------
 
 
+def set_clipboard_text(text, tries=20):
+    """
+    Puts text on the Windows clipboard and reads it back, retrying while another program
+    holds the clipboard. Returns the text read back (empty when it never took).
+    """
+    clr.AddReference("System.Windows.Forms")
+    import System.Windows.Forms as WF
+    got = ""
+    for attempt in range(tries):
+        try:
+            WF.Clipboard.SetDataObject(WF.DataObject(WF.DataFormats.UnicodeText, text), True, 5, 50)
+            got = str(WF.Clipboard.GetText() or "").replace("\r\n", "\n")
+            if got == text:
+                return got
+        except Exception:
+            pass
+        time.sleep(0.1)
+    return got
+
+
 def clipboard_formats():
     """The formats on the Windows clipboard now, to tell whether something else copied."""
     clr.AddReference("System.Windows.Forms")
