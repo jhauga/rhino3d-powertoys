@@ -44,7 +44,7 @@ def commands_exist(ctx):
         h.ok(bool(Rhino.Commands.Command.IsCommand(name)), "command " + name)
 
 
-BUILT_IN = [("ParentLayerColor", "Supported", True), ("CustomToolbar", "Supported", True), ("PowerRenameLayers", "Supported", True), ("RhinoRun", "Supported", True), ("AdvancedPaste", "Supported", True)]
+BUILT_IN = [("ParentLayerColor", "Supported", True), ("LayerColorDoubleClick", "Experimental", False), ("CustomToolbar", "Supported", True), ("PowerRenameLayers", "Supported", True), ("RhinoRun", "Supported", True), ("AdvancedPaste", "Supported", True)]
 
 
 @SUITE.case("the built-in modules are registered with their tiers")

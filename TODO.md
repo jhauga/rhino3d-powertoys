@@ -4,7 +4,7 @@
 
 - [x] Preserve Parent Layer Color: a new sublayer takes its parent's color
   - From: Modules
-- [ ] Layer Color Double-Click: a double-click on a layer's color swatch opens the color picker
+- [x] Layer Color Double-Click: a double-click on a layer's color swatch opens the color picker
   - From: Modules
 - [ ] Drag and Drop Panel Icons: move, copy and remove sidebar buttons by dragging
   - From: Modules
@@ -20,6 +20,12 @@ Next version: minor.
 - [x] PowerRename for Layers: rename many layers at once with search, replace and a preview
 - [x] Rhino Run: a search box that runs commands and finds layers, views, blocks and display modes
 - [x] Advanced Paste: clipboard text pasted as points, curves, text, a layer color or layers
+
+## New Ideas
+
+Next version: minor.
+
+- [ ] A PowerRename for Layers button in the Layers panel toolbar, as an Experimental module
 
 ## Testing
 
@@ -39,3 +45,7 @@ Next version: patch.
 - [ ] Manual check: a module plug-in installed from the Package Manager appears on the dashboard after Rhino restarts
 - [ ] Manual check: a button Ctrl+dragged onto the Custom tab is still there after Rhino restarts, and one Shift+dragged off stays gone
 - [ ] Manual check: the Custom tab docked into another container stays there after Rhino restarts, and showing it at startup does not open a second container
+- [ ] Manual check: with Layer Color Double-Click on, a single click on a layer's color swatch opens Rhino's color picker once, and a double-click on it opens a picker only once
+- [ ] Manual check: with Layer Color Double-Click on and several layers selected, a double-click on one of their swatches that reaches the panel (the first click after resizing a column) colors all of them in one undo step
+- [ ] Manual check: with Layer Color Double-Click on, the Layers panel floated, docked again, and closed and opened again still answers a double-click on a swatch
+- [ ] Manual check: a double-click on a layer's name in the Layers panel still makes it current with Layer Color Double-Click on

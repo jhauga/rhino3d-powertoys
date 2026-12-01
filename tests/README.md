@@ -61,6 +61,11 @@ def live_toggle(ctx):
     yield 10
 ```
 
+No case sends keys or mouse clicks: another program may be in front of Rhino.
+A case that needs a click on one of Rhino's own controls calls that control's
+handler (`OnMouseDoubleClick`, for example) through reflection with Eto event
+arguments, and a case that opens a dialog closes it by its title.
+
 When the last case is done the runner writes
 `tests/artifacts/rhino-report-<runtime>.json` and `rhino-tests-<runtime>.log`,
 puts the plugin's saved settings and the window back as they were, and closes
@@ -76,6 +81,7 @@ reads the report.
 | `rhino/run_in_rhino.py` | the entry script Rhino runs |
 | `rhino/rpt_harness.py` | the timer-driven runner, assertions, settings guard, and window captures (drawn offscreen, so nothing that covers the window can appear in them) |
 | `rhino/rpt_smoke.py`, `rhino/rpt_regression.py` | the in-Rhino suites |
+| `rhino/rpt_parent_color.py`, `rpt_layer_color.py`, `rpt_powerrename.py` and the other `rpt_*.py` files | each module's regression cases, run as part of the regression suite |
 | `rhino/rpt_model.py` | builders for a generic layer tree and objects in a fresh document |
 | `fixtures/` | `MarkerV1` and `NoMarker` (class libraries) and `MarkerV2` (a minimal plug-in marked for contract 2) for the module marker cases |
 | `artifacts/` | reports, logs and screenshots of the last run (not committed) |

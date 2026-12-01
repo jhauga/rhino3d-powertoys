@@ -170,9 +170,10 @@ def main():
         import rpt_advanced_paste
         import rpt_plugin_modules
         import rpt_custom_toolbar
+        import rpt_layer_color
         # Each module adds its own regression file; they run as one suite, in this order.
         suites = {"smoke": [rpt_smoke.SUITE],
-                  "regression": [rpt_regression.SUITE, rpt_parent_color.SUITE, rpt_powerrename.SUITE, rpt_rhinorun.SUITE, rpt_advanced_paste.SUITE, rpt_plugin_modules.SUITE, rpt_custom_toolbar.SUITE]}
+                  "regression": [rpt_regression.SUITE, rpt_parent_color.SUITE, rpt_powerrename.SUITE, rpt_rhinorun.SUITE, rpt_advanced_paste.SUITE, rpt_plugin_modules.SUITE, rpt_custom_toolbar.SUITE, rpt_layer_color.SUITE]}
         for name in selected_suites():
             if name not in suites:
                 context.log("unknown suite %r, skipping" % name)

@@ -41,6 +41,11 @@ versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   preview of the detected format, the count, the first rows and the skipped
   lines. Each paste undoes in one step. `-PasteAs` takes the format for
   macros.
+- Layer Color Double-Click (Experimental, off until turned on): a
+  double-click on a layer's color or print color swatch in the Layers panel
+  opens Rhino's color picker, and the color goes to that layer or to every
+  selected layer it belongs to, in one undo step. It waits while the Layers
+  panel has never been shown and attaches again whenever the panel is shown.
 - Custom Toolbar: a toolbar named Custom, shipped empty in
   `RhinoPowerToys.rui` beside the plug-in, shown when Rhino starts (a
   setting), with a one-time tip on filling it and the
