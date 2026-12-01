@@ -78,8 +78,9 @@ Next version: patch.
 
 - [x] A yak package built from `dist/` installs and loads, with the Custom tab, without any development setting
 - [x] Choose the public product and package name before publishing: Rhino Power Toys, package `rhino-powertoys`
-- [ ] Publish the repository and its documentation site
-- [ ] Push a `v1.0.0-alpha.0.0.0` tag so the build workflow attaches the package to a release
+- [x] Publish the repository and its documentation site
+- [ ] Move the build workflow to versions of actions/checkout, actions/setup-dotnet and actions/upload-artifact that run on Node.js 24 (GitHub warns that the current ones target Node.js 20)
+- [x] Push a `v1.0.0-alpha.0.0.0` tag so the build workflow attaches the package to a release
 - [ ] Push the package to the Rhino package server
 - [ ] Submit the plug-in to Food4Rhino
 
