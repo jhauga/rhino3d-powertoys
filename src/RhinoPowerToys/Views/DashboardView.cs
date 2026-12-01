@@ -354,7 +354,7 @@ namespace RhinoPowerToys.Views
       var settings = ui?.CreateSettingsControl();
       if (settings != null)
       {
-        layout.Items.Add(Heading("Settings"));
+        layout.Items.Add(Heading(string.IsNullOrEmpty(ui.SettingsHeading) ? "Settings" : ui.SettingsHeading));
         layout.Items.Add(settings);
       }
       return layout;

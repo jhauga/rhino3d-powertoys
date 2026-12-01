@@ -46,6 +46,9 @@ versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   opens Rhino's color picker, and the color goes to that layer or to every
   selected layer it belongs to, in one undo step. It waits while the Layers
   panel has never been shown and attaches again whenever the panel is shown.
+- Drag and Drop Panel Icons: a dashboard card and a one-time tip that
+  explain Rhino's own gestures for moving, copying, removing and editing
+  toolbar buttons, the sidebar on the left included.
 - Custom Toolbar: a toolbar named Custom, shipped empty in
   `RhinoPowerToys.rui` beside the plug-in, shown when Rhino starts (a
   setting), with a one-time tip on filling it and the

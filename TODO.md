@@ -6,7 +6,7 @@
   - From: Modules
 - [x] Layer Color Double-Click: a double-click on a layer's color swatch opens the color picker
   - From: Modules
-- [ ] Drag and Drop Panel Icons: move, copy and remove sidebar buttons by dragging
+- [x] Drag and Drop Panel Icons: move, copy and remove sidebar buttons by dragging
   - From: Modules
 - [x] Custom Toolbar: a Custom tab for a person's own tools
   - From: Modules
@@ -49,3 +49,7 @@ Next version: patch.
 - [ ] Manual check: with Layer Color Double-Click on and several layers selected, a double-click on one of their swatches that reaches the panel (the first click after resizing a column) colors all of them in one undo step
 - [ ] Manual check: with Layer Color Double-Click on, the Layers panel floated, docked again, and closed and opened again still answers a double-click on a swatch
 - [ ] Manual check: a double-click on a layer's name in the Layers panel still makes it current with Layer Color Double-Click on
+- [ ] Manual check: Shift+drag moves a button of the sidebar on the left to another place on it, and onto another toolbar, and the move is still there after Rhino restarts
+- [ ] Manual check: Ctrl+drag copies a button of the sidebar on the left to another toolbar and leaves the original in place
+- [ ] Manual check: Shift+drag off the toolbar removes a button of the sidebar on the left (say whether Rhino asks first), and it stays gone after Rhino restarts
+- [ ] Manual check: the Drag and Drop Panel Icons card on the dashboard reads well in Rhino's dark mode, and its tip prints once on the first start

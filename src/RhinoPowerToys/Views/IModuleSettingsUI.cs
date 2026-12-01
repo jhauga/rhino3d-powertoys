@@ -13,6 +13,9 @@ namespace RhinoPowerToys.Views
     /// <summary>The module's settings, or null when it has none.</summary>
     Control CreateSettingsControl();
 
+    /// <summary>The heading above the settings control; a card that is not settings names itself.</summary>
+    string SettingsHeading => "Settings";
+
     /// <summary>Buttons under the status line, such as "Show the Custom tab".</summary>
     IEnumerable<ModuleAction> GetActions();
   }
