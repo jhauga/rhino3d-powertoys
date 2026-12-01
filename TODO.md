@@ -8,7 +8,7 @@
   - From: Modules
 - [ ] Drag and Drop Panel Icons: move, copy and remove sidebar buttons by dragging
   - From: Modules
-- [ ] Custom Toolbar: a Custom tab for a person's own tools
+- [x] Custom Toolbar: a Custom tab for a person's own tools
   - From: Modules
 - [x] Plugin Modules: other installed plug-ins hosted as modules with their own switch
   - From: Modules
@@ -37,3 +37,5 @@ Next version: patch.
 - [ ] Manual check: a click on a module plug-in's Enabled box in Options > Plug-ins shows on the dashboard after it opens again, and the other way round
 - [ ] Manual check: with Ask to load disabled plug-ins on, typing a command of a plug-in switched off in PowerToys asks before loading it
 - [ ] Manual check: a module plug-in installed from the Package Manager appears on the dashboard after Rhino restarts
+- [ ] Manual check: a button Ctrl+dragged onto the Custom tab is still there after Rhino restarts, and one Shift+dragged off stays gone
+- [ ] Manual check: the Custom tab docked into another container stays there after Rhino restarts, and showing it at startup does not open a second container

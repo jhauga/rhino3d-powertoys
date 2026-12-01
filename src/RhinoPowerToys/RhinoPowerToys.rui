@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RhinoUI major_ver="3" minor_ver="0" guid="591c13db-8dc4-4dc3-8277-4e981d0a95fa" localize="False" default_language_id="1033" dpi_scale="100">
+  <extend_rhino_menus />
+  <menus />
+  <tool_bar_groups>
+    <tool_bar_group guid="c0b4e305-e728-4ce7-a0d8-122c4ec4ecaf" dock_bar_guid32="e6687b1a-69f7-4b9c-9972-780d6b711286" dock_bar_guid64="d660404c-560b-4e96-a6b8-5d79aa09a1b8" active_tool_bar_group="8be30991-c56c-45ef-81ee-d603f0988b76" single_file="False" hide_single_tab="False" point_floating="0,0">
+      <text>
+        <locale_1033>Custom</locale_1033>
+      </text>
+      <tool_bar_group_item guid="13b0ca86-6e8d-43f4-8200-fd826fcdff7a" major_version="1" minor_version="1">
+        <text>
+          <locale_1033>Custom</locale_1033>
+        </text>
+        <tool_bar_id>8be30991-c56c-45ef-81ee-d603f0988b76</tool_bar_id>
+      </tool_bar_group_item>
+      <dock_bar_info dpi_scale="100" dock_bar="False" docking="True" horz="False" visible="True" floating="True" mru_float_style="8192" bar_id="59500" mru_width="1" point_pos="-1,-1" float_point="200,200" dock_location_u="59419" dock_location="top" float_size="320,80" />
+    </tool_bar_group>
+  </tool_bar_groups>
+  <tool_bars>
+    <tool_bar guid="8be30991-c56c-45ef-81ee-d603f0988b76">
+      <text>
+        <locale_1033>Custom</locale_1033>
+      </text>
+    </tool_bar>
+  </tool_bars>
+  <macros />
+  <bitmaps />
+</RhinoUI>

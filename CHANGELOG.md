@@ -41,6 +41,10 @@ versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   preview of the detected format, the count, the first rows and the skipped
   lines. Each paste undoes in one step. `-PasteAs` takes the format for
   macros.
+- Custom Toolbar: a toolbar named Custom, shipped empty in
+  `RhinoPowerToys.rui` beside the plug-in, shown when Rhino starts (a
+  setting), with a one-time tip on filling it and the
+  `PowerToysCustomToolbar` command.
 - Plugin Modules: installed plug-ins marked with
   `[assembly: AssemblyMetadata("RhinoPowerToys.Module", "1")]` appear on
   the dashboard as External modules. Their switch is Rhino's own load
