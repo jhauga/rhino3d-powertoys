@@ -97,7 +97,7 @@ def command_shows(ctx):
     before = store(ctx).ShowCount
     run = ctx.run("_PowerToysCustomToolbar")
     h.equal(run["result"], "Success", "result")
-    h.contains(run["printed"], "PowerToys: The Custom tab is shown.", "printed")
+    h.contains(run["printed"], "Power Toys: The Custom tab is shown.", "printed")
     h.equal(store(ctx).ShowCount, before + 1, "times shown")
     h.ok(custom_listed(ctx), "-Containers List names the Custom toolbar")
 
@@ -118,6 +118,6 @@ def module_off(ctx):
         ctx.switch(MODULE, False)
         run = ctx.run("_PowerToysCustomToolbar")
         h.equal(run["result"], "Cancel", "result")
-        h.contains(run["printed"], "PowerToys: Custom Toolbar is turned off. Turn it on in the PowerToys command.", "printed")
+        h.contains(run["printed"], "Power Toys: Custom Toolbar is turned off. Turn it on in the PowerToys command.", "printed")
     finally:
         ctx.switch(MODULE, True)

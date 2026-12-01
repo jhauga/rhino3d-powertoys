@@ -26,7 +26,7 @@ namespace RhinoPowerToys.Modules
   {
     public const string CopyPrintColorKey = "CopyPrintColor";
     public const string OverrideRandomColorsKey = "OverrideRandomColors";
-    public const string UndoName = "PowerToys: parent layer color";
+    public const string UndoName = "Power Toys: parent layer color";
 
     /// <summary>
     /// Commands that bring layers in as they are. Open, Import, Insert and Paste are also

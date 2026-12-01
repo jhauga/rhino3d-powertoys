@@ -21,11 +21,11 @@ namespace RhinoPowerToys.Core.Runtime
   /// <summary>What Rhino Run can find in Rhino, and what Enter does with each kind.</summary>
   public static class RhinoRunActions
   {
-    public const string LayerVisibilityUndo = "PowerToys: layer visibility";
+    public const string LayerVisibilityUndo = "Power Toys: layer visibility";
 
     /// <summary>
     /// Every result Rhino Run searches: commands, aliases, layers, named views, named
-    /// CPlanes, block definitions, display modes and PowerToys modules.
+    /// CPlanes, block definitions, display modes and Power Toys modules.
     /// </summary>
     public static List<RunItem> Collect(RhinoDoc doc, ModuleHost host)
     {
@@ -65,7 +65,7 @@ namespace RhinoPowerToys.Core.Runtime
       if (host != null)
       {
         foreach (var entry in host.Visible)
-          items.Add(new RunItem(RunKind.Module, entry.Name, "PowerToys module: " + (entry.IsSwitchedOn ? "On" : "Off") + ". Enter turns it " + (entry.IsSwitchedOn ? "off" : "on"), "Module:" + entry.Id) { Tag = entry.Id });
+          items.Add(new RunItem(RunKind.Module, entry.Name, "Power Toys module: " + (entry.IsSwitchedOn ? "On" : "Off") + ". Enter turns it " + (entry.IsSwitchedOn ? "off" : "on"), "Module:" + entry.Id) { Tag = entry.Id });
       }
       return items;
     }

@@ -1,7 +1,7 @@
 namespace RhinoPowerToys.Core.Framework
 {
   /// <summary>
-  /// One switchable piece of PowerToys. The host calls <see cref="Enable"/> when the module
+  /// One switchable piece of Power Toys. The host calls <see cref="Enable"/> when the module
   /// is turned on and <see cref="Disable"/> when it is turned off, at once, so a toggle is
   /// live. Every handler a module attaches goes through <see cref="ModuleContext.Wrap(System.Action)"/>
   /// so an exception turns the module off instead of reaching Rhino.

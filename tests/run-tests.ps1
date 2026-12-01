@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Runs the Rhino PowerToys test suites.
+    Runs the Rhino Power Toys test suites.
 
 .DESCRIPTION
     Three suites, in the order they should fail in:
@@ -31,7 +31,7 @@
     Skips rebuilding the plugin before the in-Rhino suites.
 
 .PARAMETER ModuleDirs
-    Folders of other plugins the launched Rhino loads beside PowerToys, separated by
+    Folders of other plugins the launched Rhino loads beside Power Toys, separated by
     semicolons, for the plugin module cases. By default: the contract 2 fixture plugin
     built from tests/fixtures/MarkerV2, and 44 View's build output when the
     rhino3d-44-view repository sits next to this one.

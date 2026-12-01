@@ -13,7 +13,7 @@ namespace RhinoPowerToys.Views
   /// </summary>
   public sealed class DashboardWindow : Form
   {
-    public const string WindowTitle = "PowerToys";
+    public const string WindowTitle = "Power Toys";
 
     DashboardWindow(ModuleHost host)
     {

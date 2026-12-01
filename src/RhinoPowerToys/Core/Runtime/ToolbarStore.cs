@@ -6,7 +6,7 @@ using Rhino.UI;
 namespace RhinoPowerToys.Core.Runtime
 {
   /// <summary>
-  /// Everything PowerToys does with its toolbar file, RhinoPowerToys.rui, which ships beside
+  /// Everything Power Toys does with its toolbar file, RhinoPowerToys.rui, which ships beside
   /// the .rhp with one empty toolbar, Custom. Rhino 8 opens that file when the plugin loads
   /// and records a person's changes to it separately. Rhino 8 turns toolbar groups into
   /// containers, so <see cref="ToolbarFile.GroupCount"/> is 0 and a toolbar is shown with

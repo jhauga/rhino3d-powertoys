@@ -13,12 +13,17 @@ included.
 | --- | --- |
 | Shift+drag | Moves a button to another place on its toolbar, or onto another toolbar. |
 | Ctrl+drag | Copies a button to another place or toolbar, and leaves the original where it was. |
-| Shift+drag off the toolbar | Removes the button. |
+| Shift+drag off the toolbar | Removes the button. Rhino asks first. |
 | Shift+right-click | Opens the Button Editor, to change the button's commands, tooltip and image. |
 
-Rhino keeps the changes when it closes. The sidebar on the left shows the
+Rhino keeps the changes when it closes: a moved, copied or removed button
+stays that way after Rhino restarts. The sidebar on the left shows the
 toolbar linked to the tab selected above it, so a button moved or copied
 there belongs to that toolbar.
+
+The gestures work on every toolbar, not only on the Custom tab. They belong
+to Rhino, and Power Toys cannot limit them to one toolbar (see
+[Known limits](../known-limits.md)).
 
 ## What the module adds
 

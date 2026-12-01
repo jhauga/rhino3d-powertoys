@@ -74,7 +74,7 @@ def rescan(ctx):
     h.equal(added, 0, "modules added by a second scan")
     h.equal(ctx.plugin.Catalog.FilesRead, before, "plugin files read again")
     run = ctx.run("_-PowerToys _List _Enter")
-    h.ok(any(line.startswith("PowerToys: FourFourView (External): ") for line in run["printed"].splitlines()), "List names 44 View")
+    h.ok(any(line.startswith("Power Toys: FourFourView (External): ") for line in run["printed"].splitlines()), "List names 44 View")
 
 
 @SUITE.case("On allows and loads 44 View at once, and 44View runs")
@@ -92,7 +92,7 @@ def turn_on(ctx):
     h.equal(str(ctx.entry(FFV).State), "On", "state")
     h.ok(bool(ctx.api.IsModuleEnabled(FFV)), "IsModuleEnabled")
     run = ctx.run("_44View")
-    h.ok("turned off in PowerToys" not in run["printed"], "44View runs: %r" % run["printed"])
+    h.ok("turned off in Power Toys" not in run["printed"], "44View runs: %r" % run["printed"])
 
 
 @SUITE.case("Off protects 44 View, waits for a restart, and 44View stops at once")
@@ -104,11 +104,11 @@ def turn_off(ctx):
     h.ok(agree, "the three load protection readings agree")
     entry = ctx.entry(FFV)
     h.equal(str(entry.State), "RestartRequired", "state while still loaded")
-    h.contains(run["printed"], "PowerToys: FourFourView: Turns off after Rhino restarts", "printed")
+    h.contains(run["printed"], "Power Toys: FourFourView: Turns off after Rhino restarts", "printed")
     h.ok(not bool(ctx.api.IsModuleEnabled(FFV)), "IsModuleEnabled is false")
     run = ctx.run("_44View")
     h.equal(run["result"], "Cancel", "44View result")
-    h.contains(run["printed"], "44View: turned off in PowerToys. Turn it on in the PowerToys command.", "44View says so")
+    h.contains(run["printed"], "44View: turned off in Power Toys. Turn it on in the PowerToys command.", "44View says so")
 
     # The dashboard shows the same.
     item = ctx.modules()[FFV]
@@ -123,10 +123,10 @@ def turn_on_again(ctx):
     h.ok(not protected and agree, "load protection cleared")
     h.equal(str(ctx.entry(FFV).State), "On", "state")
     run = ctx.run("_44View")
-    h.ok("turned off in PowerToys" not in run["printed"], "44View runs again")
+    h.ok("turned off in Power Toys" not in run["printed"], "44View runs again")
 
 
-@SUITE.case("a change made outside PowerToys shows up on the dashboard")
+@SUITE.case("a change made outside Power Toys shows up on the dashboard")
 def outside_change(ctx):
     Rhino.PlugIns.PlugIn.SetLoadProtection(System.Guid(FFV), False)
     ctx.host.RefreshOwned()

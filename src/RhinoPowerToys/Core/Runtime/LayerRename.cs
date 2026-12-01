@@ -19,7 +19,7 @@ namespace RhinoPowerToys.Core.Runtime
   /// <summary>Reads layers into the rename engine and writes its plan back to the document.</summary>
   public static class LayerRename
   {
-    public const string UndoName = "PowerToys: rename layers";
+    public const string UndoName = "Power Toys: rename layers";
 
     /// <summary>
     /// Rhino's own name check, plus "::", which Rhino accepts in a component name but which

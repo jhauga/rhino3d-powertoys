@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!-- A fixture for the module marker reader and the in-Rhino suite: a minimal Rhino
-       plugin marked as a PowerToys module with contract 2, which this release does not
-       read, so PowerToys lists it as incompatible. It has no commands and does nothing. -->
+       plugin marked as a Power Toys module with contract 2, which this release does not
+       read, so Power Toys lists it as incompatible. It has no commands and does nothing. -->
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <TargetExt>.rhp</TargetExt>

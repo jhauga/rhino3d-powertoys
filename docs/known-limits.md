@@ -1,12 +1,12 @@
 # Known limits
 
-What Rhino PowerToys cannot do, and why.
+What Rhino Power Toys cannot do, and why.
 
 ## Turning things off
 
 - Rhino cannot unload a plug-in once it is loaded. Turning off an External
   module (another installed plug-in) that is already loaded takes effect
-  when Rhino restarts, unless that plug-in checks PowerToys at the start of
+  when Rhino restarts, unless that plug-in checks Power Toys at the start of
   its commands.
 - Rhino loads new packages only when it starts. A module plug-in installed
   from the Package Manager appears on the dashboard after Rhino restarts.
@@ -30,8 +30,12 @@ module stays off.
 ## Toolbar buttons
 
 - Drag and Drop Panel Icons explains Rhino's own gestures for moving,
-  copying and removing toolbar buttons. PowerToys adds no mouse hooks, so it
+  copying and removing toolbar buttons. Power Toys adds no mouse hooks, so it
   cannot add a gesture that Rhino does not have.
+- The same gestures work on every toolbar, and cannot be limited to the
+  Custom tab. Rhino tells a plug-in nothing when a button is moved, copied
+  or removed, so the only way to stop the gesture on other toolbars would be
+  a mouse hook in Rhino's own windows, which Power Toys does not add.
 - Custom Toolbar has no capture mode, where clicking buttons on other
   toolbars would add them to the Custom tab. Rhino tells a plug-in when a
   command starts, but cannot stop it there. A cancel takes effect only at the
@@ -45,7 +49,7 @@ module stays off.
 
 ## Platforms
 
-- Rhino PowerToys is built and tested for Rhino 8 for Windows, service
+- Rhino Power Toys is built and tested for Rhino 8 for Windows, service
   release 8.20 or later, on .NET 8 and .NET 10.
 - Rhino for Mac has not been tested.
 - Rhino 9 is not supported yet.

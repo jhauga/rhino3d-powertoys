@@ -3,7 +3,7 @@
 Test framework for the suites that run inside Rhino.
 
 RhinoCommon only exists inside a running Rhino, so these suites cannot use a
-normal .NET test runner. Rhino PowerToys also does most of its work outside
+normal .NET test runner. Rhino Power Toys also does most of its work outside
 commands: on RhinoApp.Idle, and in undo records of its own. A script started
 with -_RunPythonScript is itself a command, Idle does not fire while it runs,
 and an Undo inside it cannot undo anything. So the runner here starts after

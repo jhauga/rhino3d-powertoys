@@ -61,10 +61,10 @@ def print_gestures(ctx):
     action = [a for a in module(ctx).GetActions() if str(a.Text) == "Print the gestures"][0]
     action.Run()
     printed = h.printed_since(mark)
-    h.contains(printed, "PowerToys: Shift+drag: moves a button", "move")
-    h.contains(printed, "PowerToys: Ctrl+drag: copies a button", "copy")
-    h.contains(printed, "PowerToys: Shift+drag off the toolbar: removes the button", "remove")
-    h.contains(printed, "PowerToys: Shift+right-click: opens the Button Editor", "edit")
+    h.contains(printed, "Power Toys: Shift+drag: moves a button", "move")
+    h.contains(printed, "Power Toys: Ctrl+drag: copies a button", "copy")
+    h.contains(printed, "Power Toys: Shift+drag off the toolbar: removes the button", "remove")
+    h.contains(printed, "Power Toys: Shift+right-click: opens the Button Editor", "edit")
 
 
 @SUITE.case("switched on with the tip not yet shown, the tip prints on the next Idle; off, nothing prints")
@@ -79,7 +79,7 @@ def tip_after_switch(ctx):
         mark = h.printed_mark()
         ctx.switch(MODULE, True)
         yield h.until(lambda: module(ctx).StartupRuns > runs, 10, "the startup routine")
-        h.contains(h.printed_since(mark), "PowerToys: " + TIP_START, "the tip")
+        h.contains(h.printed_since(mark), "Power Toys: " + TIP_START, "the tip")
         found, value = settings.TryGetBool(TIP_KEY)
         h.ok(bool(found) and bool(value), "the tip is marked as shown")
     finally:

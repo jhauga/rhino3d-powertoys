@@ -11,9 +11,9 @@ namespace RhinoPowerToys.Modules
   /// <summary>
   /// Another installed plugin, hosted as a module because it carries the module marker. Its
   /// switch is Rhino's own load protection (the Enabled box in Options > Plug-ins), so the
-  /// dashboard and that page always agree and PowerToys stores no copy. A plugin that is
+  /// dashboard and that page always agree and Power Toys stores no copy. A plugin that is
   /// already loaded cannot be unloaded: turning it off takes effect when Rhino restarts,
-  /// unless the plugin asks PowerToys at the start of its commands.
+  /// unless the plugin asks Power Toys at the start of its commands.
   /// </summary>
   public sealed class ExternalPlugInModule : PowerToysModule, IModuleSettingsUI
   {
@@ -40,9 +40,9 @@ namespace RhinoPowerToys.Modules
     public override string Name => name;
 
     public override string Description =>
-      "Another installed plug-in, hosted as a PowerToys module. Turning it off sets Rhino's own load " +
+      "Another installed plug-in, hosted as a Power Toys module. Turning it off sets Rhino's own load " +
       "protection, the Enabled box in Options > Plug-ins, so Rhino does not load it when it next starts. " +
-      "A plug-in that is already loaded stays loaded until then, unless it checks PowerToys itself.";
+      "A plug-in that is already loaded stays loaded until then, unless it checks Power Toys itself.";
 
     public override ModuleTier Tier => ModuleTier.External;
 
@@ -88,7 +88,7 @@ namespace RhinoPowerToys.Modules
     public Control CreateSettingsControl() => new Label
     {
       Text = "File: " + FilePath + (Marker.Kind == MarkerKind.Incompatible
-        ? "\nThis plug-in is marked for module contract " + Marker.Version + "; this version of PowerToys reads contract " + ModuleMarkerReader.ContractVersion + "."
+        ? "\nThis plug-in is marked for module contract " + Marker.Version + "; this version of Power Toys reads contract " + ModuleMarkerReader.ContractVersion + "."
         : string.Empty),
       Wrap = WrapMode.Word,
     };

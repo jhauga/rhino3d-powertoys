@@ -13,7 +13,7 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyTitle("RhinoPowerToys")]
 [assembly: AssemblyDescription("Small, separately switchable modules for Rhino 8: old Rhino behavior restored, quality-of-life tools, and other installed plug-ins, all turned on and off from one dashboard.")]
 [assembly: AssemblyCompany("John Haugabook")]
-[assembly: AssemblyProduct("Rhino PowerToys")]
+[assembly: AssemblyProduct("Rhino Power Toys")]
 [assembly: AssemblyCopyright("Copyright 2026 John Haugabook")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyTrademark("")]

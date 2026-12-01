@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <!-- A fixture for the module marker reader: a class library with assembly metadata
-       but no PowerToys module marker. -->
+       but no Power Toys module marker. -->
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <IsPackable>false</IsPackable>

@@ -152,7 +152,7 @@ def main():
         context.state["teardown"] = []
         state["window"] = h.WindowGuard(context)
         state["window"].maximize()
-        context.log("Rhino PowerToys in-Rhino tests")
+        context.log("Rhino Power Toys in-Rhino tests")
         context.log("rhino          : %s" % Rhino.RhinoApp.Version)
         context.log("runtime        : %s (%s)" % (
             System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription, RUNTIME))

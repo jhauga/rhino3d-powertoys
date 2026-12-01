@@ -7,7 +7,7 @@ namespace RhinoPowerToys.Core.Runtime
   /// The only way a module changes a document: every change of one action goes inside one
   /// scope, so it undoes in one step.
   /// <code>
-  /// using (UndoScope.Begin(doc, "PowerToys: parent layer color"))
+  /// using (UndoScope.Begin(doc, "Power Toys: parent layer color"))
   /// {
   ///   // every change of one action
   /// }
@@ -43,7 +43,7 @@ namespace RhinoPowerToys.Core.Runtime
       if (doc.UndoRecordingIsActive || !doc.UndoRecordingEnabled)
         return new UndoScope(doc, 0);
 
-      uint opened = doc.BeginUndoRecord(name ?? "PowerToys");
+      uint opened = doc.BeginUndoRecord(name ?? "Power Toys");
       // Rhino 8.37 has been seen returning 0 while opening a record anyway; the record
       // then shows as the current one and must still be closed.
       if (opened == 0 && doc.UndoRecordingIsActive)

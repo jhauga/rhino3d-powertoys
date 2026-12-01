@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to Rhino PowerToys are documented in this file. The format
+All notable changes to Rhino Power Toys are documented in this file. The format
 is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
@@ -21,8 +21,9 @@ versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   the yak package to the release of a version tag.
 - The plugin, which loads when Rhino 8 starts and hosts small modules that
   each turn on or off by themselves, at once.
-- The dashboard: a `PowerToys` window and a PowerToys page in Rhino Options,
-  showing the same state, with each module's tier, status and switch.
+- The dashboard: a Power Toys window, opened by the `PowerToys` command,
+  and a Power Toys page in Rhino Options, showing the same state, with each
+  module's tier, status and switch.
 - `-PowerToys` for macros: one Off/On option per module, and `List`.
 - A module that throws is turned off with its reason shown, while Rhino and
   the other modules carry on.
@@ -42,7 +43,7 @@ versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   it skipped.
 - Rhino Run: `RhinoRun` opens a search box at the cursor for commands,
   aliases, layers, named views and CPlanes, blocks, display modes and
-  PowerToys modules, with prefixes, a calculator, Shift+Enter and Ctrl+Enter
+  Power Toys modules, with prefixes, a calculator, Shift+Enter and Ctrl+Enter
   on layers, and ranking by use. `-RhinoRun` acts on the top result for
   macros. The first run offers a short alias that is not already in use.
 - Advanced Paste: `PasteAs` turns clipboard text into points, a polyline, an

@@ -1,6 +1,6 @@
 # Installation
 
-Rhino PowerToys runs in Rhino 8 for Windows, service release 8.20 or later,
+Rhino Power Toys runs in Rhino 8 for Windows, service release 8.20 or later,
 on .NET 8 or .NET 10. It is one plug-in file, `RhinoPowerToys.rhp`, with a
 toolbar file, `RhinoPowerToys.rui`, that stays beside it.
 
@@ -62,11 +62,11 @@ installing. To remove the package, run `Yak.exe uninstall rhino-powertoys`.
 
 ## Check it works
 
-Type `PowerToys` at Rhino's command line. The PowerToys window opens, and
+Type `PowerToys` at Rhino's command line. The Power Toys window opens, and
 Rhino prints:
 
 ```text
-PowerToys: Rhino PowerToys 1.0.0-alpha.0.0.0
+Power Toys: Rhino Power Toys 1.0.0-alpha.0.0.0
 ```
 
 The Custom tab appears when Rhino starts, and a tip about filling it is

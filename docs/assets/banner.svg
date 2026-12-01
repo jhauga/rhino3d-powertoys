@@ -6,7 +6,7 @@
     <rect x="10" y="35" width="19" height="19" rx="4" fill="#ffffff"/>
     <rect x="35" y="35" width="19" height="19" rx="4" fill="#ffb703"/>
   </g>
-  <text x="208" y="128" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="64" font-weight="700" fill="#ffffff">Rhino PowerToys</text>
+  <text x="208" y="128" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="64" font-weight="700" fill="#ffffff">Rhino Power Toys</text>
   <text x="210" y="178" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="28" fill="#d3deec">Small, switchable modules for Rhino 8, run from one dashboard</text>
   <g transform="translate(210 212) scale(1)">
     <rect width="64" height="64" rx="12" fill="#2c4d78"/>

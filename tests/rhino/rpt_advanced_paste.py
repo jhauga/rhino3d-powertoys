@@ -83,7 +83,7 @@ def points(ctx):
     begin(ctx)
     run = paste(ctx, "x,y,z\n1,2,3\n4,5,6\n7 8 9")
     h.equal(run["result"], "Success", "result")
-    h.contains(run["printed"], "PowerToys: Pasted 3 points.", "printed")
+    h.contains(run["printed"], "Power Toys: Pasted 3 points.", "printed")
     made = sorted((o.Geometry.Location.X, o.Geometry.Location.Y, o.Geometry.Location.Z) for o in on_target(ctx))
     h.equal(made, [(1.0, 2.0, 3.0), (4.0, 5.0, 6.0), (7.0, 8.0, 9.0)], "point coordinates")
     ctx.run("_Undo")
@@ -96,9 +96,9 @@ def points(ctx):
 def skipped(ctx):
     begin(ctx)
     run = paste(ctx, "1,2,3\nabc\n4,5\n6,7,8,9")
-    h.contains(run["printed"], "PowerToys: Pasted 2 points.", "printed")
-    h.contains(run["printed"], 'PowerToys: Skipped line 2: not a number: "abc".', "line 2")
-    h.contains(run["printed"], "PowerToys: Skipped line 4: expected 2 or 3 numbers, found 4.", "line 4")
+    h.contains(run["printed"], "Power Toys: Pasted 2 points.", "printed")
+    h.contains(run["printed"], 'Power Toys: Skipped line 2: not a number: "abc".', "line 2")
+    h.contains(run["printed"], "Power Toys: Skipped line 4: expected 2 or 3 numbers, found 4.", "line 4")
 
 
 @SUITE.case("a polyline and an interpolated curve through the points")
@@ -130,7 +130,7 @@ def curves(ctx):
     yield 2
 
     run = paste(ctx, "0,0\n5,5", "_-PasteAs _Format=_Curve _Enter")
-    h.contains(run["printed"], "PowerToys: Pasted a line through 2 points.", "two points make a line")
+    h.contains(run["printed"], "Power Toys: Pasted a line through 2 points.", "two points make a line")
     h.ok(isinstance(on_target(ctx)[0].Geometry, Rhino.Geometry.LineCurve), "a line")
 
 
@@ -153,7 +153,7 @@ def text(ctx):
 def layer_color(ctx):
     begin(ctx)
     run = paste(ctx, "#FF8800")
-    h.contains(run["printed"], "PowerToys: Set the color of 1 layer to #FF8800.", "printed")
+    h.contains(run["printed"], "Power Toys: Set the color of 1 layer to #FF8800.", "printed")
     h.equal(m.color_of(ctx.doc, TARGET), "#FF8800", "current layer")
     ctx.run("_Undo")
     yield 2
@@ -166,7 +166,7 @@ def layer_color(ctx):
     ctx.doc.Layers.Select(System.Collections.Generic.List[int](picked), True)
     yield 3
     run = paste(ctx, "0,128,255")
-    h.contains(run["printed"], "PowerToys: Set the color of 2 layers to #0080FF.", "printed")
+    h.contains(run["printed"], "Power Toys: Set the color of 2 layers to #0080FF.", "printed")
     h.equal(m.color_of(ctx.doc, "RptPasteA"), "#0080FF", "first selected layer")
     h.equal(m.color_of(ctx.doc, "RptPasteB"), "#0080FF", "second selected layer")
     h.ok(m.color_of(ctx.doc, TARGET) != "#0080FF", "the current layer is not changed")
@@ -179,8 +179,8 @@ def layers(ctx):
     m.add_layer(ctx.doc, "RptPA", None, System.Drawing.Color.Red)
     run = paste(ctx, "RptPA::RptB\nRptPA::RptC::RptD\nRptE\n(draft)")
     h.equal(run["result"], "Success", "result")
-    h.contains(run["printed"], "PowerToys: Made 4 layers; 3 new sublayers took the parent's color.", "printed")
-    h.contains(run["printed"], 'PowerToys: Skipped line 4: "(draft)" is not a valid layer name.', "skipped")
+    h.contains(run["printed"], "Power Toys: Made 4 layers; 3 new sublayers took the parent's color.", "printed")
+    h.contains(run["printed"], 'Power Toys: Skipped line 4: "(draft)" is not a valid layer name.', "skipped")
     h.equal(len([l for l in ctx.doc.Layers if not l.IsDeleted and str(l.FullPath) == "RptPA"]), 1, "RptPA was reused")
     for path in ("RptPA::RptB", "RptPA::RptC", "RptPA::RptC::RptD"):
         h.equal(m.color_of(ctx.doc, path), "#FF0000", path + " has the parent's color at once")
@@ -214,7 +214,7 @@ def module_off(ctx):
     ctx.switch(MODULE, False)
     run = paste(ctx, "1,2,3")
     h.equal(run["result"], "Cancel", "result")
-    h.contains(run["printed"], "PowerToys: Advanced Paste is turned off. Turn it on in the PowerToys command.", "printed")
+    h.contains(run["printed"], "Power Toys: Advanced Paste is turned off. Turn it on in the PowerToys command.", "printed")
     h.equal(len(on_target(ctx)), 0, "nothing made")
     ctx.switch(MODULE, True)
 

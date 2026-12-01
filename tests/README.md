@@ -24,7 +24,7 @@ powershell -File tests\run-tests.ps1 -Suite regression -Runtime net8 -SkipBuild
 | `-Runtime` | `both` (default), `net8`, `net10`, `default` |
 | `-SkipBuild` | skips the Release build before the in-Rhino suites |
 | `-Template` | the `.3dm` to start from; Rhino opens a copy of it |
-| `-ModuleDirs` | folders of other plug-ins to load beside PowerToys, separated by `;`; by default the contract 2 fixture and, when the 44 View repository sits next to this one, its build output |
+| `-ModuleDirs` | folders of other plug-ins to load beside Power Toys, separated by `;`; by default the contract 2 fixture and, when the 44 View repository sits next to this one, its build output |
 
 Rhino 8 can host .NET 8 and .NET 10. The in-Rhino suites run once per runtime,
 picked per launch with Rhino's `/netcore-8` and `/netcore-10` switches, so the
@@ -42,7 +42,7 @@ runtime chosen in Rhino's own options is left alone.
   throw on request. No other Rhino sees the variable;
 - `/runscript` running `tests/rhino/run_in_rhino.py`.
 
-Rhino PowerToys does most of its work outside commands: on `RhinoApp.Idle`, and
+Rhino Power Toys does most of its work outside commands: on `RhinoApp.Idle`, and
 in undo records of its own. A script started with `-_RunPythonScript` is itself
 a command, Idle does not fire while it runs, and an Undo inside it cannot undo
 anything. So `run_in_rhino.py` only sets things up and returns. An Eto

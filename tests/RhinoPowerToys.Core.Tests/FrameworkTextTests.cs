@@ -52,9 +52,9 @@ namespace RhinoPowerToys.Core.Tests
     }
 
     [Theory]
-    [InlineData("Started", "PowerToys: Started")]
-    [InlineData("PowerToys: Started", "PowerToys: Started")]
-    [InlineData(null, "PowerToys: ")]
+    [InlineData("Started", "Power Toys: Started")]
+    [InlineData("Power Toys: Started", "Power Toys: Started")]
+    [InlineData(null, "Power Toys: ")]
     public void The_log_prefix_is_never_doubled(string message, string expected)
     {
       Assert.Equal(expected, LogPrefix.Apply(message));

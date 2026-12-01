@@ -6,7 +6,7 @@ namespace RhinoPowerToys
   /// <summary>
   /// The scripting surface returned by PlugIn.GetPlugInObject, reachable from Python as
   /// rs.GetPlugInObject("RhinoPowerToys"). Other plugins call IsModuleEnabled by reflection
-  /// to learn whether PowerToys has them switched off.
+  /// to learn whether Power Toys has them switched off.
   /// </summary>
   [ComVisible(true)]
   public class RhinoPowerToysScriptObject
@@ -25,8 +25,8 @@ namespace RhinoPowerToys
     }
 
     /// <summary>
-    /// Takes a built-in module id or a plugin GUID. False only when PowerToys hosts that
-    /// module and it is switched off; true for anything PowerToys does not know.
+    /// Takes a built-in module id or a plugin GUID. False only when Power Toys hosts that
+    /// module and it is switched off; true for anything Power Toys does not know.
     /// </summary>
     public bool IsModuleEnabled(string id)
     {

@@ -94,11 +94,11 @@ def dashboard_window(ctx):
     h.equal(h.static_property(ctx, window_type, "Current"), None, "no window before the command")
     run = ctx.run("_PowerToys")
     h.equal(run["result"], "Success", "PowerToys result")
-    h.contains(run["printed"], "PowerToys: Rhino PowerToys %s" % assembly_version(ctx), "printed line")
+    h.contains(run["printed"], "Power Toys: Rhino Power Toys %s" % assembly_version(ctx), "printed line")
     yield 2
     window = h.not_none(h.static_property(ctx, window_type, "Current"), "the window")
     h.ok(bool(window.Visible), "the window is visible")
-    h.equal(str(window.Title), "PowerToys", "window title")
+    h.equal(str(window.Title), "Power Toys", "window title")
     window.View.Select("General")
     yield 2
     h.equal(str(window.View.SelectedId), "General", "selected entry")
@@ -114,8 +114,8 @@ def dashboard_window(ctx):
     ctx.run("_PowerToys")
     yield 2
     h.ok(h.static_property(ctx, window_type, "Current") is window, "running PowerToys again keeps one window")
-    titles = [str(w.Title) for w in list(Eto_windows()) if str(w.Title) == "PowerToys"]
-    h.equal(len(titles), 1, "PowerToys windows open")
+    titles = [str(w.Title) for w in list(Eto_windows()) if str(w.Title) == "Power Toys"]
+    h.equal(len(titles), 1, "Power Toys windows open")
 
     window.Close()
     yield 2
@@ -126,8 +126,8 @@ def dashboard_window(ctx):
 def options_page(ctx):
     pages = options_pages(ctx)
     titles = [str(page.EnglishPageTitle) for page in pages]
-    h.contains(titles, "PowerToys", "Options page titles")
-    page = [p for p in pages if str(p.EnglishPageTitle) == "PowerToys"][0]
+    h.contains(titles, "Power Toys", "Options page titles")
+    page = [p for p in pages if str(p.EnglishPageTitle) == "Power Toys"][0]
     control = h.not_none(page.PageControl, "the page control")
     h.equal(control.GetType().FullName, "RhinoPowerToys.Views.DashboardView", "page control type")
     control.StopListening()
@@ -142,7 +142,7 @@ def printed_prefix(ctx):
             if not line.startswith("Module to turn on or off") and not line.startswith("Command")]
     h.ok(len(ours) > 0, "something was printed")
     for line in ours:
-        h.ok(line.startswith("PowerToys: "), "line starts with the prefix: %r" % line)
+        h.ok(line.startswith("Power Toys: "), "line starts with the prefix: %r" % line)
 
 
 # ---- helpers ----------------------------------------------------------------

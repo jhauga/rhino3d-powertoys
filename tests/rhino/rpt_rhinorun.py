@@ -264,7 +264,7 @@ def math_copy(ctx):
     saved = h.save_clipboard()
     try:
         result = run(ctx, "=2*(3+4)")
-        h.contains(result["printed"], "PowerToys: = 14 (copied)", "printed")
+        h.contains(result["printed"], "Power Toys: = 14 (copied)", "printed")
         h.equal(str(WF.Clipboard.GetText()), "14", "clipboard")
     finally:
         h.restore_clipboard(saved)
@@ -328,7 +328,7 @@ def module_off(ctx):
         h.equal(str(ctx.entry(MODULE).State), "Off", "-PowerToys turns it off (its option is also a command name)")
         result = run(ctx, ">Line")
         h.equal(result["result"], "Cancel", "result")
-        h.contains(result["printed"], "PowerToys: Rhino Run is turned off. Turn it on in the PowerToys command.", "printed")
+        h.contains(result["printed"], "Power Toys: Rhino Run is turned off. Turn it on in the PowerToys command.", "printed")
     finally:
         ctx.switch(MODULE, True)
 

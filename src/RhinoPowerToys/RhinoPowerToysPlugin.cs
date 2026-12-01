@@ -13,8 +13,8 @@ using RhinoPowerToys.Views;
 namespace RhinoPowerToys
 {
   /// <summary>
-  /// The Rhino PowerToys plugin. It loads when Rhino starts so its modules can watch the
-  /// document from the first moment, owns the module host, and hosts every PowerToys command.
+  /// The Rhino Power Toys plugin. It loads when Rhino starts so its modules can watch the
+  /// document from the first moment, owns the module host, and hosts every Power Toys command.
   /// </summary>
   public class RhinoPowerToysPlugin : PlugIn
   {
@@ -32,7 +32,7 @@ namespace RhinoPowerToys
     public override PlugInLoadTime LoadTime => PlugInLoadTime.AtStartup;
 
     /// <summary>Product name shown in printed lines and the dashboard.</summary>
-    public const string ProductName = "Rhino PowerToys";
+    public const string ProductName = "Rhino Power Toys";
 
     /// <summary>Every line the plugin prints starts with this.</summary>
     public const string LogPrefix = Core.Framework.LogPrefix.Text;
@@ -46,7 +46,7 @@ namespace RhinoPowerToys
     /// <summary>Runs work on the next Idle, outside the event that asked for it.</summary>
     public IdleQueue Idle { get; private set; }
 
-    /// <summary>Finds installed plugins that are PowerToys modules.</summary>
+    /// <summary>Finds installed plugins that are Power Toys modules.</summary>
     public PlugInCatalog Catalog { get; private set; }
 
     /// <summary>Whether the hidden test modules were registered at startup.</summary>
@@ -115,7 +115,7 @@ namespace RhinoPowerToys
       base.OnShutdown();
     }
 
-    /// <summary>The "PowerToys" page in Rhino Options. Rhino asks every time Options opens.</summary>
+    /// <summary>The "Power Toys" page in Rhino Options. Rhino asks every time Options opens.</summary>
     protected override void OptionsDialogPages(List<OptionsDialogPage> pages)
     {
       if (Host != null)

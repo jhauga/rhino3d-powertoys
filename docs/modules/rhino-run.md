@@ -31,7 +31,7 @@ What Enter does with each kind of result:
 | A named view or named CPlane | Restores it in the active viewport. |
 | A block | Starts inserting it. |
 | A display mode | Sets it in the active viewport. |
-| A PowerToys module | Turns it on or off. |
+| A Power Toys module | Turns it on or off. |
 | A sum | Copies the result to the clipboard. |
 
 ## Prefixes

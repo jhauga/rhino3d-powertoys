@@ -1,6 +1,6 @@
 # Module contract, version 1
 
-How a Rhino 8 plug-in becomes a Rhino PowerToys module. The examples use a
+How a Rhino 8 plug-in becomes a Rhino Power Toys module. The examples use a
 plug-in named `AcmeTools` with a command named `AcmeCommand`.
 
 ## Mark the plug-in
@@ -11,7 +11,7 @@ Add one line to `Properties/AssemblyInfo.cs`:
 [assembly: System.Reflection.AssemblyMetadata("RhinoPowerToys.Module", "1")]
 ```
 
-PowerToys reads the line from the plug-in file without loading it, and shows
+Power Toys reads the line from the plug-in file without loading it, and shows
 the plug-in on its dashboard with a switch. The switch is Rhino's own load
 protection, so turning the module off stops Rhino from loading the plug-in
 the next time Rhino starts.
@@ -19,7 +19,7 @@ the next time Rhino starts.
 ## Stop at once when turned off (optional)
 
 A plug-in that is already loaded stays loaded until Rhino restarts. To stop
-at once, a command can ask PowerToys whether the module is switched on. Add
+at once, a command can ask Power Toys whether the module is switched on. Add
 this class to the plug-in:
 
 ```csharp
@@ -30,7 +30,7 @@ static class PowerToysGate
 {
   static readonly Guid PowerToysId = new Guid("8c34a4b4-9264-4637-9e3a-0a29aa8c2970");
 
-  // True unless PowerToys is running and reports this plug-in as turned off.
+  // True unless Power Toys is running and reports this plug-in as turned off.
   public static bool IsEnabled(Guid ownId)
   {
     try
@@ -57,22 +57,22 @@ protected override Result RunCommand(RhinoDoc doc, RunMode mode)
 {
   if (!PowerToysGate.IsEnabled(PlugIn.Id))
   {
-    RhinoApp.WriteLine("AcmeCommand is turned off in PowerToys.");
+    RhinoApp.WriteLine("AcmeCommand is turned off in Power Toys.");
     return Result.Cancel;
   }
   // ...
 }
 ```
 
-`8c34a4b4-9264-4637-9e3a-0a29aa8c2970` is the id of Rhino PowerToys.
-`IsModuleEnabled` returns false only when PowerToys hosts the plug-in and it
-is switched off; for anything else, including a plug-in PowerToys does not
+`8c34a4b4-9264-4637-9e3a-0a29aa8c2970` is the id of Rhino Power Toys.
+`IsModuleEnabled` returns false only when Power Toys hosts the plug-in and it
+is switched off; for anything else, including a plug-in Power Toys does not
 know, it returns true.
 
 ## Rules
 
-- The plug-in has no reference to any PowerToys assembly, and works the same
-  when PowerToys is not installed.
+- The plug-in has no reference to any Power Toys assembly, and works the same
+  when Power Toys is not installed.
 - Modules share no DLLs with each other. Rhino 8 loads every plug-in into one
   shared context, so two copies of the same DLL would resolve to whichever
   loaded first.

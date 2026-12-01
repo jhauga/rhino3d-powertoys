@@ -1,4 +1,4 @@
-# Rhino PowerToys TODO
+# Rhino Power Toys TODO
 
 ## Current
 
@@ -40,14 +40,15 @@ Next version: minor.
 Next version: minor.
 
 - [ ] A PowerRename for Layers button in the Layers panel toolbar, as an Experimental module
+- [ ] Limit the toolbar drag gestures to the Custom tab: not possible without a mouse hook in Rhino's own toolbar windows, since Rhino reports no event when a button is moved or removed. Revisit if Rhino adds one
 - [ ] Custom Toolbar capture mode (click buttons on other toolbars to add them to the Custom tab): not built. Rhino cannot stop a command from its start event, so commands that run without a prompt (Delete or Hide on selected objects, SelAll) do their work and leave an undo step, and buttons starting with `!` end a waiting command. See docs/known-limits.md. Revisit if Rhino adds a way to cancel a command before it runs
 
 ## Testing
 
 Next version: patch.
 
-- [ ] Manual check: the dashboard window and the PowerToys page in Rhino Options read well in Rhino's dark mode
-- [ ] Manual check: the PowerToys page in Rhino Options wraps its text with no horizontal scroll bar
+- [ ] Manual check: the dashboard window and the Power Toys page in Rhino Options read well in Rhino's dark mode
+- [ ] Manual check: the Power Toys page in Rhino Options wraps its text with no horizontal scroll bar
 - [ ] Manual check: the module icons on the dashboard are sharp at 100, 125, 150 and 200 percent display scale, in light and dark mode
 - [ ] Manual check: the plug-in icon shows in Options > Plug-ins and in the Package Manager
 - [ ] Manual check: a sublayer made with the New Sublayer button of the Layers panel gets its parent's color (or keeps Rhino's random color with Override random colors off)
@@ -58,7 +59,7 @@ Next version: patch.
 - [ ] Manual check: the first RhinoRun offers the alias in a message box, and Yes adds it
 - [ ] Manual check: PasteAs with cells copied from a spreadsheet (tab separated) and from a text editor, and the Paste As dialog in dark mode
 - [ ] Manual check: a click on a module plug-in's Enabled box in Options > Plug-ins shows on the dashboard after it opens again, and the other way round
-- [ ] Manual check: with Ask to load disabled plug-ins on, typing a command of a plug-in switched off in PowerToys asks before loading it
+- [ ] Manual check: with Ask to load disabled plug-ins on, typing a command of a plug-in switched off in Power Toys asks before loading it
 - [ ] Manual check: a module plug-in installed from the Package Manager appears on the dashboard after Rhino restarts
 - [ ] Manual check: a button Ctrl+dragged onto the Custom tab is still there after Rhino restarts, and one Shift+dragged off stays gone
 - [ ] Manual check: the Custom tab docked into another container stays there after Rhino restarts, and showing it at startup does not open a second container
@@ -66,9 +67,9 @@ Next version: patch.
 - [ ] Manual check: with Layer Color Double-Click on and several layers selected, a double-click on one of their swatches that reaches the panel (the first click after resizing a column) colors all of them in one undo step
 - [ ] Manual check: with Layer Color Double-Click on, the Layers panel floated, docked again, and closed and opened again still answers a double-click on a swatch
 - [ ] Manual check: a double-click on a layer's name in the Layers panel still makes it current with Layer Color Double-Click on
-- [ ] Manual check: Shift+drag moves a button of the sidebar on the left to another place on it, and onto another toolbar, and the move is still there after Rhino restarts
-- [ ] Manual check: Ctrl+drag copies a button of the sidebar on the left to another toolbar and leaves the original in place
-- [ ] Manual check: Shift+drag off the toolbar removes a button of the sidebar on the left (say whether Rhino asks first), and it stays gone after Rhino restarts
+- [x] Manual check: Shift+drag moves a button of the sidebar on the left to another place on it, and onto another toolbar, and the move is still there after Rhino restarts
+- [x] Manual check: Ctrl+drag copies a button of the sidebar on the left to another toolbar and leaves the original in place
+- [x] Manual check: Shift+drag off the toolbar removes a button of the sidebar on the left after Rhino asks to confirm, and it stays gone after Rhino restarts
 - [ ] Manual check: the Drag and Drop Panel Icons card on the dashboard reads well in Rhino's dark mode, and its tip prints once on the first start
 
 ## Packaging and Release
@@ -76,7 +77,7 @@ Next version: patch.
 Next version: patch.
 
 - [x] A yak package built from `dist/` installs and loads, with the Custom tab, without any development setting
-- [ ] Choose the public product and package name before publishing
+- [x] Choose the public product and package name before publishing: Rhino Power Toys, package `rhino-powertoys`
 - [ ] Publish the repository and its documentation site
 - [ ] Push a `v1.0.0-alpha.0.0.0` tag so the build workflow attaches the package to a release
 - [ ] Push the package to the Rhino package server

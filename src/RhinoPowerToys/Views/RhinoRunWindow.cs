@@ -44,7 +44,7 @@ namespace RhinoPowerToys.Views
     readonly UsageCounts usage;
     readonly TextBox searchBox;
     readonly GridView results;
-    readonly Label empty = new Label { Text = "Type to search commands, aliases, layers, named views and CPlanes, blocks, display modes and PowerToys modules.", Wrap = WrapMode.Word };
+    readonly Label empty = new Label { Text = "Type to search commands, aliases, layers, named views and CPlanes, blocks, display modes and Power Toys modules.", Wrap = WrapMode.Word };
     IReadOnlyList<RunItem> shown = new RunItem[0];
 
     public RhinoRunWindow(RhinoDoc doc, ModuleHost host, RhinoRunModule module)

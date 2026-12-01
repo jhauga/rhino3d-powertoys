@@ -11,7 +11,7 @@ opens Rhino's color picker.
 
 The picked color goes to the layer whose swatch was double-clicked. When that
 layer is one of several selected layers, every selected layer gets the color.
-Either way the change is one undo step, named `PowerToys: layer color`.
+Either way the change is one undo step, named `Power Toys: layer color`.
 
 Rhino 8 already opens its own color picker from a single click on a swatch.
 That picker takes the second click of a double-click, so most of the time the
@@ -24,7 +24,7 @@ current.
 
 ## Turning it on
 
-Open the PowerToys window, select Layer Color Double-Click and turn it on. If
+Open the Power Toys window, select Layer Color Double-Click and turn it on. If
 the Layers panel has not been shown since Rhino started, the status reads
 "Waiting for the Layers panel to open", and the module turns on by itself
 when the panel opens. It follows the panel when it is floated, docked again,

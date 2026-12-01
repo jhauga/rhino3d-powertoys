@@ -38,7 +38,7 @@ namespace RhinoPowerToys.Modules
     {
       new ToolbarGesture("Shift+drag", "moves a button to another place on its toolbar, or onto another toolbar"),
       new ToolbarGesture("Ctrl+drag", "copies a button to another place or toolbar, and leaves the original where it was"),
-      new ToolbarGesture("Shift+drag off the toolbar", "removes the button"),
+      new ToolbarGesture("Shift+drag off the toolbar", "removes the button, once you confirm it when Rhino asks"),
       new ToolbarGesture("Shift+right-click", "opens the Button Editor, to change the button's commands, tooltip and image"),
     };
 
@@ -51,7 +51,7 @@ namespace RhinoPowerToys.Modules
     public override string Description =>
       "Rhino's own gestures for arranging toolbar buttons, the sidebar on the left included: Shift+drag " +
       "moves a button, Ctrl+drag copies it, and Shift+drag off the toolbar removes it. Rhino keeps " +
-      "the changes. PowerToys adds nothing to Rhino here; this card and a tip printed once explain them.";
+      "the changes. Power Toys adds nothing to Rhino here; this card and a tip printed once explain them.";
 
     public override ModuleTier Tier => ModuleTier.Supported;
 

@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!-- A fixture for the module marker reader: a class library marked as a PowerToys
+  <!-- A fixture for the module marker reader: a class library marked as a Power Toys
        module with contract 1. Never loaded; the reader only reads its metadata. -->
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>

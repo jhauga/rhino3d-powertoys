@@ -1,6 +1,6 @@
-# Rhino PowerToys
+# Rhino Power Toys
 
-![Rhino PowerToys](assets/banner.png)
+![Rhino Power Toys](assets/banner.png)
 
 A Rhino 8 plugin that hosts small modules, each one turned on or off by
 itself from one dashboard: Rhino behavior from earlier versions brought back,
@@ -29,17 +29,17 @@ Current version: `1.0.0-alpha.0.0.0`.
    Rhino starts. [Installation](installation.md) covers the other ways,
    including a yak package.
 4. **Check it works.** Type `PowerToys` at Rhino's command line. The
-   PowerToys window opens, and Rhino prints:
+   Power Toys window opens, and Rhino prints:
 
    ```text
-   PowerToys: Rhino PowerToys 1.0.0-alpha.0.0.0
+   Power Toys: Rhino Power Toys 1.0.0-alpha.0.0.0
    ```
 
 ## The dashboard
 
 Every module turns on or off by itself, and the change applies at once. The
 same dashboard appears in the window the `PowerToys` command opens and on the
-PowerToys page in Rhino Options. Each module shows its tier, its status and
+Power Toys page in Rhino Options. Each module shows its tier, its status and
 its settings.
 
 For macros and toolbar buttons, `-PowerToys` has one Off/On option per
@@ -90,7 +90,7 @@ print(powertoys.IsModuleEnabled("ParentLayerColor"))
 ```
 
 `IsModuleEnabled` takes a module id or a plug-in GUID. It returns false only
-for a module that PowerToys hosts and that is switched off.
+for a module that Power Toys hosts and that is switched off.
 
 ## Pages
 

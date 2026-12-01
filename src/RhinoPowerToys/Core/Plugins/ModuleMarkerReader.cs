@@ -173,7 +173,7 @@ namespace RhinoPowerToys.Core.Plugins
     }
   }
 
-  /// <summary>The plugins PowerToys has seen, so a new one is announced once.</summary>
+  /// <summary>The plugins Power Toys has seen, so a new one is announced once.</summary>
   public sealed class SeenList
   {
     readonly HashSet<Guid> ids = new HashSet<Guid>();

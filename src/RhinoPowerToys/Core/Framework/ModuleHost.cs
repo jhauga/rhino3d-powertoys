@@ -293,7 +293,7 @@ namespace RhinoPowerToys.Core.Framework
     public void Shutdown()
     {
       // A module that owns its switch is left as it is: turning it off here would change
-      // the person's choice outside PowerToys.
+      // the person's choice outside Power Toys.
       foreach (var entry in entries.Where(e => e.State == ModuleState.On && !e.Module.OwnsSwitch).ToList())
       {
         DisableQuietly(entry);

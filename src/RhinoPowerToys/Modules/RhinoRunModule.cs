@@ -30,7 +30,7 @@ namespace RhinoPowerToys.Modules
     public override string Description =>
       "A search box at the cursor. Type a few letters to run a command or alias, make a layer " +
       "current, restore a named view or CPlane, insert a block, set a display mode, or turn a " +
-      "PowerToys module on or off. Prefixes narrow the search: > commands, l layers, v views, " +
+      "Power Toys module on or off. Prefixes narrow the search: > commands, l layers, v views, " +
       "b blocks, d display modes, = math. Run RhinoRun, or give it an alias.";
 
     public override ModuleTier Tier => ModuleTier.Supported;

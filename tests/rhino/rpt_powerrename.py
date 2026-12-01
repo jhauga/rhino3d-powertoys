@@ -101,7 +101,7 @@ def scripted_all(ctx):
     try:
         run = ctx.run('_-PowerRenameLayers _Search "RptWall" _Replace "RptFence" _Scope=_All _Enter')
         h.equal(run["result"], "Success", "result")
-        h.contains(run["printed"], "PowerToys: Renamed 2 layers.", "printed")
+        h.contains(run["printed"], "Power Toys: Renamed 2 layers.", "printed")
         h.equal(children(ctx), sorted(["RptFenceA", "RptFenceB", "RptGate", "RptPQ", "RptQP", "RptGroup"]), "children after the rename")
         h.ok(exists(ctx, TOP + "::RptGroup::RptInner"), "other layers untouched")
 
@@ -171,7 +171,7 @@ def swap(ctx):
         pq = ctx.doc.Layers.FindByFullPath(path("RptPQ"), -1)
         pq_id = ctx.doc.Layers[pq].Id
         run = ctx.run(r'_-PowerRenameLayers _Search "^Rpt(P|Q)(P|Q)$" _Replace "Rpt$2$1" _Regex=_Yes _Scope=_All _Enter')
-        h.contains(run["printed"], "PowerToys: Renamed 2 layers.", "printed")
+        h.contains(run["printed"], "Power Toys: Renamed 2 layers.", "printed")
         h.equal(str(ctx.doc.Layers.FindId(pq_id).Name), "RptQP", "the first layer has the second's name")
         h.ok(exists(ctx, path("RptPQ")), "and the second has the first's")
         h.ok(not any(str(l.Name).startswith("PowerToysRename") for l in ctx.doc.Layers if not l.IsDeleted), "no temporary name is left")
@@ -242,8 +242,8 @@ def scripted_skips(ctx):
     build(ctx)
     try:
         run = ctx.run(r'_-PowerRenameLayers _Search "^Rpt(Wall)A$|^Rpt(Gate)$" _Replace "Rpt$1$2B" _Regex=_Yes _Scope=_All _Enter')
-        h.contains(run["printed"], "PowerToys: Renamed 1 layer.", "printed count")
-        h.contains(run["printed"], 'PowerToys: Skipped "RptWallA" -> "RptWallB"', "printed skip")
+        h.contains(run["printed"], "Power Toys: Renamed 1 layer.", "printed count")
+        h.contains(run["printed"], 'Power Toys: Skipped "RptWallA" -> "RptWallB"', "printed skip")
         h.ok(exists(ctx, path("RptGateB")), "the good row is renamed")
         h.ok(exists(ctx, path("RptWallA")), "the flagged row keeps its name")
     finally:
@@ -258,7 +258,7 @@ def module_off(ctx):
         h.equal(str(ctx.entry(MODULE).State), "Off", "-PowerToys turns it off (its option is also a command name)")
         run = ctx.run('_-PowerRenameLayers _Search "RptGate" _Replace "RptDoor" _Enter')
         h.equal(run["result"], "Cancel", "result")
-        h.contains(run["printed"], "PowerToys: PowerRename for Layers is turned off. Turn it on in the PowerToys command.", "printed")
+        h.contains(run["printed"], "Power Toys: PowerRename for Layers is turned off. Turn it on in the PowerToys command.", "printed")
         h.ok(exists(ctx, path("RptGate")), "nothing renamed")
     finally:
         end(ctx)

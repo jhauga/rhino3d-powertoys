@@ -11,7 +11,7 @@ using RhinoPowerToys.Core.Framework;
 namespace RhinoPowerToys.Views
 {
   /// <summary>
-  /// The dashboard, built once and shown two ways: as the PowerToys page in Rhino Options
+  /// The dashboard, built once and shown two ways: as the Power Toys page in Rhino Options
   /// and in the window the PowerToys command opens. On the left, General and then every
   /// module with its switch; on the right, the selected module. Every open view listens to
   /// the host, so the two always agree.
@@ -279,7 +279,7 @@ namespace RhinoPowerToys.Views
       facts.Rows.Add(new TableRow { ScaleHeight = false });
       layout.Items.Add(facts);
 
-      var rescan = new Button { Text = "Rescan plug-ins", ToolTip = "Look again for installed plug-ins that are PowerToys modules" };
+      var rescan = new Button { Text = "Rescan plug-ins", ToolTip = "Look again for installed plug-ins that are Power Toys modules" };
       rescan.Click += (sender, e) => RhinoPowerToysPlugin.Instance?.Catalog?.Scan();
       layout.Items.Add(new StackLayout { Orientation = Orientation.Horizontal, Items = { rescan } });
 

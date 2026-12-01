@@ -26,7 +26,7 @@ namespace RhinoPowerToys.Modules
   /// </remarks>
   public sealed class LayerColorDoubleClickModule : PowerToysModule
   {
-    public const string UndoName = "PowerToys: layer color";
+    public const string UndoName = "Power Toys: layer color";
 
     readonly LayerPanelHook hook = new LayerPanelHook();
     ModuleContext context;

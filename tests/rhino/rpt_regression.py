@@ -54,7 +54,7 @@ def toggle_by_macro(ctx):
     h.equal(run["result"], "Success", "macro result")
     h.equal(str(ctx.entry(FAULT).State), "On", "state after On")
     h.equal(saved_switch(ctx, FAULT), True, "saved switch after On")
-    h.contains(run["printed"], "PowerToys: Fault Injection: On", "printed change")
+    h.contains(run["printed"], "Power Toys: Fault Injection: On", "printed change")
     h.equal(ctx.modules()[FAULT]["state"], "On", "ListModules after On")
     h.ok(not bool(ctx.api.IsModuleEnabled(PEER)), "IsModuleEnabled is false for a module that is off")
     h.ok(bool(ctx.api.IsModuleEnabled(FAULT)), "IsModuleEnabled is true for a module that is on")
@@ -62,17 +62,17 @@ def toggle_by_macro(ctx):
     run = ctx.switch(FAULT, False)
     h.equal(str(ctx.entry(FAULT).State), "Off", "state after Off")
     h.equal(saved_switch(ctx, FAULT), False, "saved switch after Off")
-    h.contains(run["printed"], "PowerToys: Fault Injection: Off", "printed change")
+    h.contains(run["printed"], "Power Toys: Fault Injection: Off", "printed change")
 
 
 @SUITE.case("-PowerToys with no change says so, and List names every module")
 def no_change_and_list(ctx):
     reset(ctx)
     run = ctx.run("_-PowerToys _Enter")
-    h.contains(run["printed"], "PowerToys: No changes.", "no change line")
+    h.contains(run["printed"], "Power Toys: No changes.", "no change line")
     run = ctx.run("_-PowerToys _List _Enter")
-    h.contains(run["printed"], "PowerToys: Fault Injection (Supported): Off", "List line")
-    h.contains(run["printed"], "PowerToys: Fault Injection Peer (Supported): Off", "List line")
+    h.contains(run["printed"], "Power Toys: Fault Injection (Supported): Off", "List line")
+    h.contains(run["printed"], "Power Toys: Fault Injection Peer (Supported): Off", "List line")
 
 
 @SUITE.case("a module's handlers run while it is on and are gone when it is off")
@@ -102,7 +102,7 @@ def failure_in_enable(ctx):
     entry = ctx.entry(FAULT)
     h.equal(str(entry.State), "Failed", "state")
     h.equal(str(entry.Reason), "InvalidOperationException: fault injected in Enable", "reason")
-    h.contains(run["printed"], "PowerToys: Fault Injection stopped: InvalidOperationException: fault injected in Enable", "printed")
+    h.contains(run["printed"], "Power Toys: Fault Injection stopped: InvalidOperationException: fault injected in Enable", "printed")
     h.ok(not bool(module.Attached), "Disable detached the handler Enable attached")
     h.equal(saved_switch(ctx, FAULT), True, "the saved switch is kept")
     item = ctx.modules()[FAULT]
@@ -156,7 +156,7 @@ def failure_in_command(ctx):
     h.ok(not bool(result), "the guarded body reports failure")
     h.equal(str(ctx.entry(FAULT).State), "Failed", "state")
     h.equal(str(ctx.entry(FAULT).Reason), "InvalidOperationException: fault injected in a command", "reason")
-    h.contains(printed, "PowerToys: Fault Injection stopped: InvalidOperationException: fault injected in a command", "printed")
+    h.contains(printed, "Power Toys: Fault Injection stopped: InvalidOperationException: fault injected in a command", "printed")
     h.equal(str(ctx.entry(PEER).State), "On", "peer state")
     reset(ctx)
 
@@ -171,7 +171,7 @@ def failure_in_disable(ctx):
     module.ThrowInIdle = True
     yield h.until(lambda: str(ctx.entry(FAULT).State) == "Failed", 10, "the module to stop")
     printed = h.printed_since(mark)
-    h.contains(printed, "PowerToys: Fault Injection could not turn off cleanly: InvalidOperationException: fault injected in Disable", "printed")
+    h.contains(printed, "Power Toys: Fault Injection could not turn off cleanly: InvalidOperationException: fault injected in Disable", "printed")
     h.equal(str(ctx.entry(FAULT).Reason), "InvalidOperationException: fault injected in an Idle handler", "the first error is the reason")
     module.ThrowInDisable = False
     reset(ctx)
@@ -187,7 +187,7 @@ def views_agree(ctx):
     window_view = window.View
 
     import rpt_smoke
-    page = [p for p in rpt_smoke.options_pages(ctx) if str(p.EnglishPageTitle) == "PowerToys"][0]
+    page = [p for p in rpt_smoke.options_pages(ctx) if str(p.EnglishPageTitle) == "Power Toys"][0]
     page_view = page.PageControl
 
     def states():
@@ -235,7 +235,7 @@ def narrow_host(ctx):
     reset(ctx)
     view = DashboardView(ctx.host)
     form = Eto.Forms.Form()
-    form.Title = "PowerToys narrow test"
+    form.Title = "Power Toys narrow test"
     form.ClientSize = Eto.Drawing.Size(540, 620)
     form.Content = view
     form.Show()
@@ -268,10 +268,10 @@ def undo_scope_outside_command(ctx):
     names = ["RptUndoA", "RptUndoB"]
     h.ok(not bool(doc.UndoRecordingIsActive), "no record is open between ticks")
 
-    scope = UndoScope.Begin(doc, "PowerToys: test")
+    scope = UndoScope.Begin(doc, "Power Toys: test")
     try:
         h.ok(not bool(scope.Nested), "the scope opened its own record")
-        inner = UndoScope.Begin(doc, "PowerToys: inner")
+        inner = UndoScope.Begin(doc, "Power Toys: inner")
         h.ok(bool(inner.Nested), "a scope inside a scope joins it")
         inner.Dispose()
         for name in names:

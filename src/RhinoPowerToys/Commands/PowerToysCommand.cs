@@ -27,7 +27,7 @@ namespace RhinoPowerToys.Commands
       var host = RhinoPowerToysPlugin.Instance?.Host;
       if (host == null)
       {
-        RhinoLog.Instance.WriteLine("PowerToys did not start; see the lines printed when Rhino started.");
+        RhinoLog.Instance.WriteLine("Power Toys did not start; see the lines printed when Rhino started.");
         return Result.Failure;
       }
 

@@ -9,7 +9,7 @@ namespace RhinoPowerToys.Core.Framework
     void WriteLine(string message);
   }
 
-  /// <summary>What a module prints with. Every line gets the PowerToys prefix.</summary>
+  /// <summary>What a module prints with. Every line gets the Power Toys prefix.</summary>
   public interface IModuleLog
   {
     void Info(string message);
@@ -18,7 +18,7 @@ namespace RhinoPowerToys.Core.Framework
   /// <summary>The prefix every printed line starts with.</summary>
   public static class LogPrefix
   {
-    public const string Text = "PowerToys: ";
+    public const string Text = "Power Toys: ";
 
     /// <summary>The message with the prefix in front, never doubled.</summary>
     public static string Apply(string message)

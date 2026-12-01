@@ -3,7 +3,7 @@ using RhinoPowerToys.Core.Framework;
 
 namespace RhinoPowerToys.Core.Runtime
 {
-  /// <summary>Prints to Rhino's command line, every line starting with "PowerToys: ".</summary>
+  /// <summary>Prints to Rhino's command line, every line starting with "Power Toys: ".</summary>
   public sealed class RhinoLog : IHostLog
   {
     public static RhinoLog Instance { get; } = new RhinoLog();

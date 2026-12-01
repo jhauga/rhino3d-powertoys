@@ -4,16 +4,16 @@ using RhinoPowerToys.Core.Framework;
 namespace RhinoPowerToys.Views
 {
   /// <summary>
-  /// The PowerToys page in Rhino Options. Rhino asks for the page list every time Options
+  /// The Power Toys page in Rhino Options. Rhino asks for the page list every time Options
   /// opens, so the page is cheap and the state lives in the host. Switches apply at once,
-  /// as in the PowerToys window, so OK and Cancel have nothing left to do.
+  /// as in the Power Toys window, so OK and Cancel have nothing left to do.
   /// </summary>
   public sealed class DashboardOptionsPage : OptionsDialogPage
   {
     readonly ModuleHost host;
     DashboardView view;
 
-    public DashboardOptionsPage(ModuleHost host) : base("PowerToys")
+    public DashboardOptionsPage(ModuleHost host) : base("Power Toys")
     {
       this.host = host;
     }
