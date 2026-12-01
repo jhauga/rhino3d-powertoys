@@ -127,7 +127,7 @@ See [tests/README.md](tests/README.md).
 
 ## Documentation
 
-The full documentation is on the [site](https://jhauga.github.io/rhino3d-powertoys/).
+The full documentation is on the [site](https://jhauga.github.io/rhino3d-powertoys/). What it cannot do, and why, is on [Known limits](docs/known-limits.md).
 
 ## License
 

@@ -10,6 +10,7 @@ versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - The repository: README with Getting Started, MIT license, roadmap in
   TODO.md, documentation site and its Pages workflow, logo and icon.
+- A Known limits page: what the plugin cannot do in Rhino 8, and why.
 - The plugin, which loads when Rhino 8 starts and hosts small modules that
   each turn on or off by themselves, at once.
 - The dashboard: a `PowerToys` window and a PowerToys page in Rhino Options,

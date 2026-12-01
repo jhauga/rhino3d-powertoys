@@ -36,5 +36,6 @@ Current version: `1.0.0-alpha.0.0.0`.
 
 ## Pages
 
+- [Known limits](known-limits.md)
 - [Source code](https://github.com/jhauga/rhino3d-powertoys)
 - [Changelog](https://github.com/jhauga/rhino3d-powertoys/blob/main/CHANGELOG.md)

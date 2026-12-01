@@ -26,6 +26,7 @@ Next version: minor.
 Next version: minor.
 
 - [ ] A PowerRename for Layers button in the Layers panel toolbar, as an Experimental module
+- [ ] Custom Toolbar capture mode (click buttons on other toolbars to add them to the Custom tab): not built. Rhino cannot stop a command from its start event, so commands that run without a prompt (Delete or Hide on selected objects, SelAll) do their work and leave an undo step, and buttons starting with `!` end a waiting command. See docs/known-limits.md. Revisit if Rhino adds a way to cancel a command before it runs
 
 ## Testing
 
