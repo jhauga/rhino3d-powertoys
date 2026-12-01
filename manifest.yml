@@ -1,0 +1,25 @@
+# Package manifest for the Rhino package server (yak). The package build copies
+# this file and docs/assets/icon.png into dist/ before running yak build, so the
+# icon path resolves against the root of the package.
+name: rhino-powertoys
+version: 1.0.0-alpha.0.0.0
+authors:
+  - John Haugabook
+description: >
+  One Rhino 8 plug-in that hosts small modules, each turned on or off by itself
+  from one dashboard: a sublayer that takes its parent's color, a Custom
+  toolbar for your own tools, renaming many layers at once with a preview, a
+  search box that runs commands and finds layers, views and blocks, pasting
+  clipboard text as points, curves, text or layers, and other installed
+  plug-ins hosted with their own switch.
+url: "https://github.com/jhauga/rhino3d-powertoys"
+keywords:
+  - powertoys
+  - layers
+  - rename
+  - toolbar
+  - search
+  - paste
+  - productivity
+  - modules
+icon: icon.png

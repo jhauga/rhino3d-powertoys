@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" width="1280" height="320">
+  <rect width="1280" height="320" rx="24" fill="#1d3557"/>
+  <g transform="translate(64 72) scale(1.75)">
+    <rect x="10" y="10" width="19" height="19" rx="4" fill="#ffffff"/>
+    <rect x="35" y="10" width="19" height="19" rx="4" fill="#ffffff"/>
+    <rect x="10" y="35" width="19" height="19" rx="4" fill="#ffffff"/>
+    <rect x="35" y="35" width="19" height="19" rx="4" fill="#ffb703"/>
+  </g>
+  <text x="208" y="128" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="64" font-weight="700" fill="#ffffff">Rhino PowerToys</text>
+  <text x="210" y="178" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="28" fill="#d3deec">Small, switchable modules for Rhino 8, run from one dashboard</text>
+  <g transform="translate(210 212) scale(1)">
+    <rect width="64" height="64" rx="12" fill="#2c4d78"/>
+    <rect x="10" y="12" width="44" height="12" rx="3" fill="#ffb703"/>
+    <path d="M18 24 V45 H27" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="27" y="39" width="27" height="12" rx="3" fill="#ffb703"/>
+  </g>
+  <g transform="translate(290 212) scale(1)">
+    <rect width="64" height="64" rx="12" fill="#2c4d78"/>
+    <rect x="10" y="10" width="28" height="28" rx="5" fill="#ffb703" stroke="#ffffff" stroke-width="4"/>
+    <path d="M31 29 L31 56 L38 49 L43 58 L49 55 L44 46 L53 45 Z" fill="#ffffff" stroke="#1d3557" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(370 212) scale(1)">
+    <rect width="64" height="64" rx="12" fill="#2c4d78"/>
+    <rect x="21" y="21" width="22" height="22" rx="4" fill="#ffffff"/>
+    <path d="M32 5 L24 15 H40 Z" fill="#ffb703"/>
+    <path d="M32 59 L24 49 H40 Z" fill="#ffb703"/>
+    <path d="M5 32 L15 24 V40 Z" fill="#ffb703"/>
+    <path d="M59 32 L49 24 V40 Z" fill="#ffb703"/>
+  </g>
+  <g transform="translate(450 212) scale(1)">
+    <rect width="64" height="64" rx="12" fill="#2c4d78"/>
+    <rect x="7" y="16" width="50" height="32" rx="6" fill="none" stroke="#ffffff" stroke-width="4"/>
+    <rect x="14" y="23" width="17" height="18" rx="3" fill="#ffffff"/>
+    <rect x="34" y="23" width="17" height="18" rx="3" fill="#ffb703"/>
+    <path d="M42.5 27 V37 M37.5 32 H47.5" stroke="#1d3557" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(530 212) scale(1)">
+    <rect width="64" height="64" rx="12" fill="#2c4d78"/>
+    <rect x="9" y="12" width="30" height="9" rx="3" fill="#ffffff"/>
+    <rect x="9" y="27" width="22" height="9" rx="3" fill="#ffffff"/>
+    <rect x="9" y="42" width="15" height="9" rx="3" fill="#ffffff"/>
+    <path d="M55 17 L37 43" stroke="#ffb703" stroke-width="9" stroke-linecap="butt"/>
+    <path d="M33.3 40.4 L40.7 45.6 L32.6 49.9 Z" fill="#ffffff"/>
+  </g>
+  <g transform="translate(610 212) scale(1)">
+    <rect width="64" height="64" rx="12" fill="#2c4d78"/>
+    <circle cx="27" cy="27" r="15" fill="none" stroke="#ffffff" stroke-width="5"/>
+    <path d="M38.5 38.5 L53 53" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+    <path d="M21 20 L29 27 L21 34" fill="none" stroke="#ffb703" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(690 212) scale(1)">
+    <rect width="64" height="64" rx="12" fill="#2c4d78"/>
+    <rect x="13" y="12" width="38" height="45" rx="5" fill="none" stroke="#ffffff" stroke-width="4"/>
+    <rect x="23" y="6" width="18" height="11" rx="3" fill="#ffffff"/>
+    <rect x="21" y="26" width="22" height="6" rx="2" fill="#ffb703"/>
+    <rect x="21" y="36" width="22" height="6" rx="2" fill="#ffb703"/>
+    <rect x="21" y="46" width="14" height="6" rx="2" fill="#ffb703"/>
+  </g>
+</svg>

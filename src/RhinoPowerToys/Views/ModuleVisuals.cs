@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using Eto.Drawing;
 using Eto.Forms;
 using RhinoPowerToys.Core.Framework;
@@ -68,8 +69,9 @@ namespace RhinoPowerToys.Views
   }
 
   /// <summary>
-  /// A module's icon: the embedded picture RhinoPowerToys.Resources.Modules.&lt;Id&gt;.png when
-  /// there is one, else a tile in the tier's color with the module's first letter.
+  /// A module's icon: the embedded picture RhinoPowerToys.Resources.Modules.&lt;Id&gt;-&lt;px&gt;.png
+  /// (24, 48 and 96 px) when there is one, else a tile in the tier's color with the module's
+  /// first letter.
   /// </summary>
   public sealed class ModuleTile : Drawable
   {
@@ -82,7 +84,7 @@ namespace RhinoPowerToys.Views
     public ModuleTile(string id, string name, ModuleTier tier, int size)
     {
       Size = new Size(size, size);
-      picture = LoadPicture(id);
+      picture = LoadPicture(id, size);
       fill = TierColors.For(tier);
       letter = string.IsNullOrEmpty(name) ? "?" : name.Substring(0, 1).ToUpperInvariant();
       font = SystemFonts.Bold(size * 0.42f);
@@ -99,6 +101,7 @@ namespace RhinoPowerToys.Views
       var box = new RectangleF(0, 0, Width, Height);
       if (picture != null)
       {
+        g.ImageInterpolation = ImageInterpolation.High;
         g.DrawImage(picture, box);
         return;
       }
@@ -107,11 +110,38 @@ namespace RhinoPowerToys.Views
       g.DrawText(font, TierColors.Text, (Width - measured.Width) / 2f, (Height - measured.Height) / 2f, letter);
     }
 
-    static Bitmap LoadPicture(string id)
+    /// <summary>Embedded picture sizes, smallest first.</summary>
+    static readonly int[] PictureSizes = { 24, 48, 96 };
+
+    /// <summary>
+    /// The smallest embedded picture at least as large as the tile is drawn on this screen,
+    /// or the largest there is; null when the module has none.
+    /// </summary>
+    static Bitmap LoadPicture(string id, int size)
+    {
+      float scale = 1f;
+      try
+      {
+        scale = Math.Max(1f, Screen.PrimaryScreen?.LogicalPixelSize ?? 1f);
+      }
+      catch (Exception)
+      {
+      }
+      int wanted = (int)Math.Ceiling(size * scale);
+      var order = PictureSizes.Where(px => px >= wanted).Concat(PictureSizes.Where(px => px < wanted).Reverse());
+      foreach (int px in order)
+      {
+        var picture = LoadResource("RhinoPowerToys.Resources.Modules." + id + "-" + px + ".png");
+        if (picture != null)
+          return picture;
+      }
+      return null;
+    }
+
+    static Bitmap LoadResource(string name)
     {
       try
       {
-        var name = "RhinoPowerToys.Resources.Modules." + id + ".png";
         using (var stream = typeof(ModuleTile).Assembly.GetManifestResourceStream(name))
         {
           if (stream == null)
