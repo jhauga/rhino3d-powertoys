@@ -11,6 +11,14 @@ versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - The repository: README with Getting Started, MIT license, roadmap in
   TODO.md, documentation site and its Pages workflow, logo and icon.
 - A Known limits page: what the plugin cannot do in Rhino 8, and why.
+- The documentation site: installation (including a yak package), one page
+  per module, the module contract for plug-in authors, and known limits.
+- A banner, an icon for every module on the dashboard and in the docs, a
+  plug-in icon drawn for 16 and 24 px, and demo animations of PowerRename
+  for Layers and Rhino Run.
+- `manifest.yml` for the Rhino package server, and a build workflow that
+  builds the plug-in and runs the unit tests on every push, and attaches
+  the yak package to the release of a version tag.
 - The plugin, which loads when Rhino 8 starts and hosts small modules that
   each turn on or off by themselves, at once.
 - The dashboard: a `PowerToys` window and a PowerToys page in Rhino Options,

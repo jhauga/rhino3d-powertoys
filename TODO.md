@@ -21,6 +21,20 @@ Next version: minor.
 - [x] Rhino Run: a search box that runs commands and finds layers, views, blocks and display modes
 - [x] Advanced Paste: clipboard text pasted as points, curves, text, a layer color or layers
 
+## Found Issues
+
+Next version: patch.
+
+- [ ] Uninstalling the yak package leaves Rhino's record of the plug-in pointing at the removed package folder until the plug-in is loaded from somewhere else
+
+## Improvements
+
+Next version: minor.
+
+- [ ] Rhino Run: show each result's icon (command, layer color, view, block)
+- [ ] PowerRename for Layers: a dark mode check of the Problem column colors
+- [ ] Dashboard: module icons for External modules, read from the plug-in's own icon
+
 ## New Ideas
 
 Next version: minor.
@@ -34,6 +48,8 @@ Next version: patch.
 
 - [ ] Manual check: the dashboard window and the PowerToys page in Rhino Options read well in Rhino's dark mode
 - [ ] Manual check: the PowerToys page in Rhino Options wraps its text with no horizontal scroll bar
+- [ ] Manual check: the module icons on the dashboard are sharp at 100, 125, 150 and 200 percent display scale, in light and dark mode
+- [ ] Manual check: the plug-in icon shows in Options > Plug-ins and in the Package Manager
 - [ ] Manual check: a sublayer made with the New Sublayer button of the Layers panel gets its parent's color (or keeps Rhino's random color with Override random colors off)
 - [ ] Manual check: a sublayer made with right-click New Sublayer in the Layers panel behaves the same way
 - [ ] Manual check: in the PowerRenameLayers window, typing in Search for and Replace with updates the preview, the lists offer recent texts, Enter applies, and the window reads well in dark mode
@@ -54,3 +70,28 @@ Next version: patch.
 - [ ] Manual check: Ctrl+drag copies a button of the sidebar on the left to another toolbar and leaves the original in place
 - [ ] Manual check: Shift+drag off the toolbar removes a button of the sidebar on the left (say whether Rhino asks first), and it stays gone after Rhino restarts
 - [ ] Manual check: the Drag and Drop Panel Icons card on the dashboard reads well in Rhino's dark mode, and its tip prints once on the first start
+
+## Packaging and Release
+
+Next version: patch.
+
+- [x] A yak package built from `dist/` installs and loads, with the Custom tab, without any development setting
+- [ ] Choose the public product and package name before publishing
+- [ ] Publish the repository and its documentation site
+- [ ] Push a `v1.0.0-alpha.0.0.0` tag so the build workflow attaches the package to a release
+- [ ] Push the package to the Rhino package server
+- [ ] Submit the plug-in to Food4Rhino
+
+## Rhino 9
+
+Next version: major.
+
+- [ ] Build and test against Rhino 9 once it is released; Rhino 9 edits toolbar files again, so the Custom toolbar store may need changes
+- [ ] Check the Layers panel controls Layer Color Double-Click looks for
+
+## Mac
+
+Next version: minor.
+
+- [ ] Test every module on Rhino 8 for Mac
+- [ ] Check that the Custom toolbar and the dashboard work in Rhino for Mac's own window layout
