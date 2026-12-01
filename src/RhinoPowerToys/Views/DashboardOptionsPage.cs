@@ -27,7 +27,10 @@ namespace RhinoPowerToys.Views
     public override bool OnActivate(bool active)
     {
       if (active)
+      {
+        RhinoPowerToysPlugin.Instance?.Catalog?.Scan();
         view?.RefreshNow();
+      }
       return true;
     }
 

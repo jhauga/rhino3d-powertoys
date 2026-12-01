@@ -10,7 +10,7 @@
   - From: Modules
 - [ ] Custom Toolbar: a Custom tab for a person's own tools
   - From: Modules
-- [ ] Plugin Modules: other installed plug-ins hosted as modules with their own switch
+- [x] Plugin Modules: other installed plug-ins hosted as modules with their own switch
   - From: Modules
 
 ## Modules
@@ -34,3 +34,6 @@ Next version: patch.
 - [ ] Manual check: after RhinoRun runs a command, pressing Enter at the command line repeats that command, not RhinoRun
 - [ ] Manual check: the first RhinoRun offers the alias in a message box, and Yes adds it
 - [ ] Manual check: PasteAs with cells copied from a spreadsheet (tab separated) and from a text editor, and the Paste As dialog in dark mode
+- [ ] Manual check: a click on a module plug-in's Enabled box in Options > Plug-ins shows on the dashboard after it opens again, and the other way round
+- [ ] Manual check: with Ask to load disabled plug-ins on, typing a command of a plug-in switched off in PowerToys asks before loading it
+- [ ] Manual check: a module plug-in installed from the Package Manager appears on the dashboard after Rhino restarts

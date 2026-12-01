@@ -30,6 +30,12 @@
 .PARAMETER SkipBuild
     Skips rebuilding the plugin before the in-Rhino suites.
 
+.PARAMETER ModuleDirs
+    Folders of other plugins the launched Rhino loads beside PowerToys, separated by
+    semicolons, for the plugin module cases. By default: the contract 2 fixture plugin
+    built from tests/fixtures/MarkerV2, and 44 View's build output when the
+    rhino3d-44-view repository sits next to this one.
+
 .PARAMETER Template
     The .3dm to start from. Rhino opens a copy of it in tests/artifacts, so the
     template itself is never opened or locked.
@@ -44,6 +50,7 @@ param(
     [string] $Suite = "all",
     [string] $Runtime = "both",
     [switch] $SkipBuild,
+    [string] $ModuleDirs = "",
     [string] $Template = "$env:APPDATA\McNeel\Rhinoceros\8.0\Localization\en-US\Template Files\Small Objects - Millimeters.3dm",
     [string] $RhinoExe = "C:\Program Files\Rhino 8\System\Rhino.exe",
     [int]    $TimeoutSeconds = 600
@@ -116,6 +123,7 @@ if ($rhinoSuites.Count -gt 0) {
         exit 1
     }
 
+    $fixtureProject = Join-Path $testsDir "fixtures\MarkerV2\MarkerV2.csproj"
     if (-not $SkipBuild) {
         Write-Host ""
         Write-Host "== building the plugin (Release) ==" -ForegroundColor Cyan
@@ -124,6 +132,14 @@ if ($rhinoSuites.Count -gt 0) {
             Write-Host "The plugin did not build; the in-Rhino suites cannot run." -ForegroundColor Red
             exit 1
         }
+        dotnet build $fixtureProject -c Release --nologo -v q
+    }
+
+    if ($ModuleDirs -eq "") {
+        $dirs = @(Join-Path $testsDir "fixtures\MarkerV2\bin\Release\net8.0")
+        $sibling = Join-Path (Split-Path -Parent $root) "rhino3d-44-view\src\FourFourView\bin\Release\net8.0"
+        if (Test-Path (Join-Path $sibling "FourFourView.rhp")) { $dirs += $sibling }
+        $ModuleDirs = ($dirs | ForEach-Object { $_ + "\" }) -join ";"
     }
 
     # Results from an earlier run must not be mistaken for this one's.
@@ -141,7 +157,7 @@ if ($rhinoSuites.Count -gt 0) {
         Copy-Item -LiteralPath $Template -Destination $model -Force
 
         # RHINO_PACKAGE_DIRS makes Rhino load the freshly built plugin with no install step.
-        $env:RHINO_PACKAGE_DIRS = $binDir + "\"
+        $env:RHINO_PACKAGE_DIRS = $binDir + "\" + $(if ($ModuleDirs) { ";" + $ModuleDirs } else { "" })
         $env:_RHINO_POWERTOYS_TEST_MODULES = "1"
         $env:_RPT_TESTS_DIR = $testsDir
         $env:_RPT_RHP = Join-Path $binDir "RhinoPowerToys.rhp"

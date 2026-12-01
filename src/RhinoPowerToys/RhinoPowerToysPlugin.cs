@@ -46,6 +46,9 @@ namespace RhinoPowerToys
     /// <summary>Runs work on the next Idle, outside the event that asked for it.</summary>
     public IdleQueue Idle { get; private set; }
 
+    /// <summary>Finds installed plugins that are PowerToys modules.</summary>
+    public PlugInCatalog Catalog { get; private set; }
+
     /// <summary>Whether the hidden test modules were registered at startup.</summary>
     public bool TestModulesEnabled { get; private set; }
 
@@ -78,7 +81,12 @@ namespace RhinoPowerToys
 
         Host.Start();
         // Self-checks, toolbars and tips need the main window, which exists by the first Idle.
-        Idle.Enqueue(() => Host.StartDeferred());
+        Catalog = new PlugInCatalog(Host, Id);
+        Idle.Enqueue(() =>
+        {
+          Host.StartDeferred();
+          Catalog.Scan();
+        });
         return LoadReturnCode.Success;
       }
       catch (Exception ex)

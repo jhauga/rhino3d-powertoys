@@ -41,3 +41,8 @@ versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   preview of the detected format, the count, the first rows and the skipped
   lines. Each paste undoes in one step. `-PasteAs` takes the format for
   macros.
+- Plugin Modules: installed plug-ins marked with
+  `[assembly: AssemblyMetadata("RhinoPowerToys.Module", "1")]` appear on
+  the dashboard as External modules. Their switch is Rhino's own load
+  protection; a plug-in marked for another contract is listed as
+  incompatible. **Rescan plug-ins** looks again.

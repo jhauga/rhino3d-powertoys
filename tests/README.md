@@ -24,6 +24,7 @@ powershell -File tests\run-tests.ps1 -Suite regression -Runtime net8 -SkipBuild
 | `-Runtime` | `both` (default), `net8`, `net10`, `default` |
 | `-SkipBuild` | skips the Release build before the in-Rhino suites |
 | `-Template` | the `.3dm` to start from; Rhino opens a copy of it |
+| `-ModuleDirs` | folders of other plug-ins to load beside PowerToys, separated by `;`; by default the contract 2 fixture and, when the 44 View repository sits next to this one, its build output |
 
 Rhino 8 can host .NET 8 and .NET 10. The in-Rhino suites run once per runtime,
 picked per launch with Rhino's `/netcore-8` and `/netcore-10` switches, so the
@@ -76,6 +77,7 @@ reads the report.
 | `rhino/rpt_harness.py` | the timer-driven runner, assertions, settings guard, and window captures (drawn offscreen, so nothing that covers the window can appear in them) |
 | `rhino/rpt_smoke.py`, `rhino/rpt_regression.py` | the in-Rhino suites |
 | `rhino/rpt_model.py` | builders for a generic layer tree and objects in a fresh document |
+| `fixtures/` | `MarkerV1` and `NoMarker` (class libraries) and `MarkerV2` (a minimal plug-in marked for contract 2) for the module marker cases |
 | `artifacts/` | reports, logs and screenshots of the last run (not committed) |
 
 The in-Rhino scripts run under IronPython 2.7, so they stay ASCII.

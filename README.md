@@ -87,6 +87,20 @@ kept, so it tries again the next time Rhino starts, or at once with
 | PowerRename for Layers | Supported | `PowerRenameLayers` renames many layers at once, with a preview of every new name: search and replace with plain text or regular expressions (`$1` groups), numbering (`${start=1;padding=2}`), random text (`${rstringalnum=4}`), the date (`$YYYY $MM $DD`), the layer's parent, depth, object count, color and linetype (`$PARENT $DEPTH $OBJECTS $COLOR $LINETYPE`), and lowercase, UPPERCASE, Title Case or Capitalize Every Word. A name that is empty, not valid, or already used at the same level is flagged and Apply stays off until it is fixed or left out. Every Apply is one undo step. For macros: `_-PowerRenameLayers _Search "Wall" _Replace "Fence" _Scope=_All _Enter` renames what it can and lists what it skipped. |
 | Rhino Run | Supported | `RhinoRun` opens a search box at the cursor. Type a few letters and press Enter to run a command or alias, make a layer current, restore a named view or CPlane, insert a block, set the active viewport's display mode, or turn a PowerToys module on or off. On a layer, Shift+Enter selects its objects and Ctrl+Enter shows or hides it. Prefixes narrow the search: `>` for commands, then `l`, `v`, `b` and `d`, each followed by a space, for layers, named views, blocks and display modes, and `=` for math (`=2*(3+4)`, angles in radians as in Rhino; Enter copies the result). Results used often rank higher. On its first run it offers a short alias, such as `rr`, never one already in use. For macros: `_-RhinoRun "l Walls"`. |
 | Advanced Paste | Supported | `PasteAs` reads text from the clipboard and shows what it can become before anything is made: points (one per line, `x,y,z`, `x y z`, tab-separated or CSV, with an optional header row; two values mean z = 0; always a decimal point), a polyline or a degree 3 interpolated curve through them, a Text object at a picked point, a layer color (`#FF8800`, `#F80` or `255,136,0`) for the selected layers or else the current one, or layers (one path per line, `::` between levels, existing layers reused, new sublayers given their parent's color when Preserve Parent Layer Color is on). The dialog shows the detected format, the count, the first five rows and every line it would skip, with the reason. Each paste undoes in one step. For macros: `_-PasteAs _Format=_Polyline _Enter`. |
+| Plugin Modules | External | Another installed plug-in that marks itself as a PowerToys module appears on the dashboard with its own switch. The switch is Rhino's own load protection, the Enabled box in Options > Plug-ins, so the two always agree. Turning off a plug-in that is already loaded takes effect when Rhino restarts, unless the plug-in checks PowerToys at the start of its commands. PowerToys looks for modules when Rhino starts and whenever the dashboard opens, or with **Rescan plug-ins**. |
+
+## Making a plug-in a module
+
+Add one line to the plug-in's `Properties/AssemblyInfo.cs`:
+
+```csharp
+[assembly: System.Reflection.AssemblyMetadata("RhinoPowerToys.Module", "1")]
+```
+
+PowerToys reads the line from the plug-in file without loading it. The plug-in needs no
+reference to PowerToys and works the same without it. To stop at once when it is
+switched off, a command can ask `IsModuleEnabled` on the scripting object below,
+with the plug-in's own id.
 
 ## Scripting
 

@@ -36,6 +36,8 @@ namespace RhinoPowerToys.Views
 
     public static void ShowOrActivate(ModuleHost host)
     {
+      // Rhino has no plugin-loaded event, so the dashboard looks again whenever it opens.
+      RhinoPowerToysPlugin.Instance?.Catalog?.Scan();
       if (Current != null)
       {
         Current.BringToFront();

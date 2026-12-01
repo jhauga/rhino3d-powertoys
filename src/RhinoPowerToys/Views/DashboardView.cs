@@ -231,6 +231,8 @@ namespace RhinoPowerToys.Views
           new ModuleTile(entry.Id, entry.Name, entry.Tier, TileSize), entry.IsSwitchedOn);
         row.Clicked += Select;
         row.Switched += OnSwitched;
+        // An incompatible plug-in cannot be switched from here.
+        row.SwitchEnabled = entry.State != ModuleState.Incompatible;
         rows[entry.Id] = row;
         nav.Items.Add(new StackLayoutItem(row, HorizontalAlignment.Stretch));
       }
@@ -277,6 +279,10 @@ namespace RhinoPowerToys.Views
       facts.Rows.Add(new TableRow { ScaleHeight = false });
       layout.Items.Add(facts);
 
+      var rescan = new Button { Text = "Rescan plug-ins", ToolTip = "Look again for installed plug-ins that are PowerToys modules" };
+      rescan.Click += (sender, e) => RhinoPowerToysPlugin.Instance?.Catalog?.Scan();
+      layout.Items.Add(new StackLayout { Orientation = Orientation.Horizontal, Items = { rescan } });
+
       var docs = new LinkButton { Text = "Read the documentation" };
       docs.Click += (sender, e) => Application.Instance.Open(RhinoPowerToysPlugin.DocsUrl);
       layout.Items.Add(docs);
@@ -310,7 +316,7 @@ namespace RhinoPowerToys.Views
 
       layout.Items.Add(new Label { Text = entry.Module.Description, Wrap = WrapMode.Word });
 
-      detailToggle = new CheckBox { Text = "On", Checked = entry.IsSwitchedOn, ToolTip = "Turn " + entry.Name + " on or off" };
+      detailToggle = new CheckBox { Text = "On", Checked = entry.IsSwitchedOn, ToolTip = "Turn " + entry.Name + " on or off", Enabled = entry.State != ModuleState.Incompatible };
       detailToggle.CheckedChanged += (sender, e) =>
       {
         if (!updating)
@@ -441,6 +447,15 @@ namespace RhinoPowerToys.Views
       public event Action<string, bool> Switched;
 
       public bool IsOn => toggle?.Checked == true;
+
+      public bool SwitchEnabled
+      {
+        set
+        {
+          if (toggle != null)
+            toggle.Enabled = value;
+        }
+      }
 
       public void SetOn(bool on)
       {
